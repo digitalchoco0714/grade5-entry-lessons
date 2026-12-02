@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3차시 | 일상생활 속 문제 해결하기</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .tab-bar { display: flex; gap: 10px; margin-bottom: 10px; }
+    .tab-btn {
+      padding: 9px 20px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .algo-list { display: flex; flex-direction: column; gap: 8px; }
+    .algo-row {
+      padding: 10px 16px;
+      border-radius: 10px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .algo-purple { background: #7e22ce; }
+    .algo-amber { background: #d97706; }
+    .big-formula {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 20px;
+      font-weight: 900;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <header class="top-bar">
+      <div class="top-left">
+        <a class="home-btn" href="index.html">🏠 목록</a>
+        <span class="lesson-badge">3차시</span>
+        <span class="lesson-title-top">일상생활 속 문제 해결하기</span>
+      </div>
+      <div class="top-right">
+        <button id="tipToggleBtn" class="icon-btn" title="단축키: T">👩‍🏫 교사용 팁</button>
+        <button id="fullscreenBtn" class="icon-btn" title="단축키: F">⛶ 전체화면</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <!-- 슬라이드 1: 표지 -->
+      <section class="slide cover-slide"
+        data-tip="• 3차시는 배운 블록을 모둠별로 스스로 적용해 보는 프로젝트 차시입니다.">
+        <div class="cover-emoji">🚗 📏 🥗</div>
+        <div class="cover-unit">5학년 실과 · 교과서 117쪽</div>
+        <h1 class="cover-title">프로그램을 만들어<br>일상생활 속 문제 해결하기</h1>
+        <div class="goal-box">🎯 두 가지 문제 중 하나를 골라 모둠별로 프로그램 완성하기</div>
+      </section>
+
+      <!-- 슬라이드 2: 문제 선택 -->
+      <section class="slide"
+        data-tip="• 선택 1은 수학 단위 변환(1km = 1000m), 선택 2는 표준 체중 및 권장 칼로리 계산입니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">활동 1 · 문제 선택</span>
+            <h2 class="slide-title">어떤 문제를 해결해 볼까요? (택 1)</h2>
+          </div>
+          <span class="page-ref">교과서 117쪽</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card blue" style="justify-content:center; gap:14px;">
+              <div class="card-title">🚗 [선택 1] 5.2 km는 몇 m일까?</div>
+              <div class="big-formula" style="color:#1d4ed8;">1 km = 1,000 m</div>
+              <p><strong>변수:</strong> <code>[킬로미터]</code>, <code>[미터]</code></p>
+            </div>
+            <div class="card amber" style="justify-content:center; gap:14px;">
+              <div class="card-title">🥗 [선택 2] 하루 권장 칼로리 구하기</div>
+              <div class="big-formula" style="color:#b45309; font-size:17px;">
+                표준 체중 = (키 - 100) × 0.9<br>
+                칼로리 = 표준 체중 × 30
+              </div>
+              <p><strong>변수:</strong> <code>[표준 체중]</code>, <code>[칼로리]</code></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 3: 문제 분석 -->
+      <section class="slide"
+        data-tip="• 모둠 토의로 현재 상태와 목표 상태를 먼저 적어 보게 한 뒤 클릭해 확인하세요.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">활동 1 · 문제 분석</span>
+            <h2 class="slide-title">현재 상태와 목표 상태 확인하기</h2>
+          </div>
+          <span class="page-ref">교과서 117쪽</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card blue" style="gap:14px;">
+              <div class="card-title">🚗 선택 1 (km → m)</div>
+              <p><strong>📌 현재:</strong><br><span class="blank-box" data-answer="km 거리가 몇 m인지 모르는 상태">클릭하여 확인</span></p>
+              <p><strong>🎯 목표:</strong><br><span class="blank-box" data-answer="km를 m로 정확히 변환해 아는 상태">클릭하여 확인</span></p>
+            </div>
+            <div class="card amber" style="gap:14px;">
+              <div class="card-title">🥗 선택 2 (권장 칼로리)</div>
+              <p><strong>📌 현재:</strong><br><span class="blank-box" data-answer="표준 체중과 권장 칼로리를 모르는 상태">클릭하여 확인</span></p>
+              <p><strong>🎯 목표:</strong><br><span class="blank-box" data-answer="표준 체중과 권장 칼로리를 정확히 아는 상태">클릭하여 확인</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 4: 알고리즘 빈칸 -->
+      <section class="slide"
+        data-tip="• 교과서 117쪽 2번 활동입니다. 탭을 전환하며 선택 1·2의 빈칸을 함께 채워 보세요.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">활동 2 · 알고리즘</span>
+            <h2 class="slide-title">빈칸을 클릭해 알고리즘을 완성해요!</h2>
+          </div>
+          <span class="page-ref">교과서 117쪽</span>
+        </div>
+        <div class="slide-body">
+          <div class="tab-bar">
+            <button class="tab-btn active" data-tab="tab1">🚗 선택 1: km → m</button>
+            <button class="tab-btn" data-tab="tab2">🥗 선택 2: 권장 칼로리</button>
+          </div>
+          <div id="tab1" class="tab-panel active">
+            <div class="algo-list">
+              <div class="algo-row algo-purple">1. <span class="blank-box" data-answer="거리는 몇 km인가요?">빈칸 ①</span> 묻고 기다리기</div>
+              <div class="algo-row algo-purple">2. [<span class="blank-box" data-answer="킬로미터">빈칸 ②</span>] 변수에 [대답] 저장</div>
+              <div class="algo-row algo-amber">3. [<span class="blank-box" data-answer="킬로미터">빈칸 ③</span>] × (<span class="blank-box" data-answer="1000">빈칸 ④</span>) 계산</div>
+              <div class="algo-row algo-amber">4. [<span class="blank-box" data-answer="미터">빈칸 ⑤</span>] 변수에 저장</div>
+              <div class="algo-row algo-purple">5. [<span class="blank-box" data-answer="미터">빈칸 ⑥</span>] + "<span class="blank-box" data-answer="m입니다.">빈칸 ⑦</span>" 말하기</div>
+            </div>
+          </div>
+          <div id="tab2" class="tab-panel">
+            <div class="algo-list">
+              <div class="algo-row algo-purple">1. <span class="blank-box" data-answer="표준 체중(kg)은?">빈칸 ①</span> 묻고 기다리기</div>
+              <div class="algo-row algo-purple">2. [<span class="blank-box" data-answer="표준 체중">빈칸 ②</span>] 변수에 [대답] 저장</div>
+              <div class="algo-row algo-amber">3. [<span class="blank-box" data-answer="표준 체중">빈칸 ③</span>] × (<span class="blank-box" data-answer="30">빈칸 ④</span>) 계산</div>
+              <div class="algo-row algo-amber">4. [<span class="blank-box" data-answer="칼로리">빈칸 ⑤</span>] 변수에 저장</div>
+              <div class="algo-row algo-purple">5. [<span class="blank-box" data-answer="칼로리">빈칸 ⑥</span>] + "<span class="blank-box" data-answer="kcal입니다.">빈칸 ⑦</span>" 말하기</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 5: 선택 1 블록 -->
+      <section class="slide"
+        data-tip="• 5.2처럼 소수점을 입력해도 자동으로 5200이 계산됩니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">활동 3 · 선택 1 블록</span>
+            <h2 class="slide-title">🚗 거리 단위 변환 (km → m)</h2>
+          </div>
+          <span class="page-ref">교과서 117쪽</span>
+        </div>
+        <div class="slide-body">
+          <div class="block-stack" style="width:100%;">
+            <div class="eblock b-start">▶ 시작하기 버튼을 클릭했을 때</div>
+            <div class="eblock b-data"><span class="b-arg">거리는 몇 km인가요?</span> 을(를) 묻고 대답 기다리기</div>
+            <div class="eblock b-data"><span class="b-arg">킬로미터 ▼</span> 을(를) <span class="b-arg">대답</span> (으)로 정하기</div>
+            <div class="eblock b-data"><span class="b-arg">미터 ▼</span> 을(를) <span class="eblock b-calc" style="box-shadow:none;">킬로미터 × 1000</span> (으)로 정하기</div>
+            <div class="eblock b-looks"><span class="eblock b-calc" style="box-shadow:none;">미터 + m입니다. 합친 값</span> 을(를) <span class="b-arg">4</span> 초 동안 말하기</div>
+          </div>
+          <div class="big-formula" style="background:#ecfdf5; color:#047857; border:2px solid #a7f3d0;">5.2 입력 ➜ "5200m입니다."</div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 6: 선택 2 블록 + 계산기 -->
+      <section class="slide"
+        data-tip="• 오른쪽 미니 계산기로 학생들이 자신의 키를 넣어 결과를 미리 확인해 볼 수 있습니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">활동 3 · 선택 2 블록</span>
+            <h2 class="slide-title">🥗 하루 권장 칼로리 계산기</h2>
+          </div>
+          <span class="page-ref">교과서 117쪽</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2" style="align-items:center;">
+            <div class="block-stack">
+              <div class="eblock b-start">▶ 시작하기 버튼을 클릭했을 때</div>
+              <div class="eblock b-data"><span class="b-arg">키(cm)를 입력하세요.</span> 묻기</div>
+              <div class="eblock b-data"><span class="b-arg">표준 체중 ▼</span> = <span class="eblock b-calc" style="box-shadow:none;">(대답 - 100) × 0.9</span></div>
+              <div class="eblock b-data"><span class="b-arg">칼로리 ▼</span> = <span class="eblock b-calc" style="box-shadow:none;">표준 체중 × 30</span></div>
+              <div class="eblock b-looks"><span class="eblock b-calc" style="box-shadow:none;">칼로리 + kcal입니다.</span> 말하기</div>
+            </div>
+            <div class="card amber" style="justify-content:center; gap:14px;">
+              <div class="card-title">🧮 미리 계산해 보기</div>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <label for="heightInput" style="font-weight:800; font-size:17px;">키(cm):</label>
+                <input id="heightInput" type="number" value="145" style="padding:8px; border-radius:8px; border:1.5px solid #cbd5e1; width:100px; font-size:17px; font-weight:700;" />
+                <button class="action-btn" id="calcKcalBtn">계산</button>
+              </div>
+              <div id="kcalResult" class="big-formula" style="color:#b45309; font-size:18px;">
+                표준 체중: 40.5 kg ➜ 1215 kcal입니다.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 7: 공유 및 마무리 -->
+      <section class="slide"
+        data-tip="• 다른 모둠의 작품을 직접 실행해 보고 칭찬과 개선점을 나누며 수업을 마무리합니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">활동 4 · 공유</span>
+            <h2 class="slide-title">모둠끼리 작품을 공유해요!</h2>
+          </div>
+          <span class="page-ref">교과서 117쪽</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card blue" style="text-align:center;">
+              <div class="card-title" style="justify-content:center;">1️⃣ 실행하기</div>
+              <p>다른 모둠 프로그램 테스트!</p>
+            </div>
+            <div class="card green" style="text-align:center;">
+              <div class="card-title" style="justify-content:center;">2️⃣ 칭찬하기</div>
+              <p>좋은 아이디어 찾아 칭찬!</p>
+            </div>
+            <div class="card amber" style="text-align:center;">
+              <div class="card-title" style="justify-content:center;">3️⃣ 개선하기</div>
+              <p>더 좋은 기능 함께 제안!</p>
+            </div>
+          </div>
+          <div class="big-formula" style="background:#f5f3ff; color:#5b21b6; border:2px solid #ddd6fe;">
+            🎉 1~3차시 엔트리 수업 완료! 수고했어요!
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside id="teacherTipDrawer" class="teacher-tip-drawer">
+      <div class="teacher-tip-header">
+        <span>👩‍🏫 교사용 지도 팁</span>
+        <button id="tipCloseBtn" class="icon-btn" style="padding:2px 8px; font-size:12px;">닫기</button>
+      </div>
+      <div id="teacherTipContent" class="teacher-tip-content"></div>
+    </aside>
+
+    <footer class="bottom-bar">
+      <div class="shortcut-hint">← / → 이동 · T 교사용 팁 · F 전체화면</div>
+      <div class="progress-wrap"><div id="progressFill" class="progress-fill"></div></div>
+      <div class="nav-controls">
+        <button id="prevBtn" class="nav-btn">◀ 이전</button>
+        <span id="slideCounter" class="slide-counter">1 / 7</span>
+        <button id="nextBtn" class="nav-btn">다음 ▶</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="shared.js"></script>
+  <script>
+    (function () {
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-tab');
+          tabBtns.forEach((b) => b.classList.remove('active'));
+          tabPanels.forEach((p) => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(targetId).classList.add('active');
+        });
+      });
+
+      const heightEl = document.getElementById('heightInput');
+      const resultEl = document.getElementById('kcalResult');
+      document.getElementById('calcKcalBtn').addEventListener('click', () => {
+        const h = parseFloat(heightEl.value);
+        if (Number.isNaN(h) || h <= 100) {
+          resultEl.textContent = '100보다 큰 키(cm)를 입력해 주세요!';
+          return;
+        }
+        const stdWeight = Math.round((h - 100) * 0.9 * 10) / 10;
+        const kcal = Math.round(stdWeight * 30);
+        resultEl.textContent = `표준 체중: ${stdWeight} kg ➜ ${kcal} kcal입니다.`;
+      });
+    })();
+  </script>
+</body>
+</html>

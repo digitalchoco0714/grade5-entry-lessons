@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1차시 | 씨앗이 나무로 자라는 애니메이션</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .sim-stage {
+      background: url('assets/bg_hill.png') center/cover no-repeat;
+      border: 2px solid #94a3b8;
+      border-radius: 16px;
+      height: 270px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .tree-sprite {
+      height: 175px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+    }
+    .sim-status {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .sim-controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .sprite-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .sprite-chip {
+      background: #ffffff;
+      border: 1.5px solid #fde68a;
+      border-radius: 12px;
+      padding: 8px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #334155;
+    }
+    .sprite-chip img {
+      height: 54px;
+      width: auto;
+      display: block;
+      margin: 0 auto 4px;
+      object-fit: contain;
+    }
+    .cover-sprites {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 22px;
+    }
+    .cover-sprites img {
+      height: 96px;
+      width: auto;
+      object-fit: contain;
+    }
+    .flow-pill {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 18px;
+      font-weight: 800;
+      flex-wrap: wrap;
+    }
+    .step-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .step-chip {
+      background: #ffffff;
+      border: 1.5px solid #ddd6fe;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #4c1d95;
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <header class="top-bar">
+      <div class="top-left">
+        <a class="home-btn" href="index.html">🏠 목록</a>
+        <span class="lesson-badge">1차시</span>
+        <span class="lesson-title-top">씨앗이 나무로 자라는 애니메이션</span>
+      </div>
+      <div class="top-right">
+        <button id="tipToggleBtn" class="icon-btn" title="단축키: T">👩‍🏫 교사용 팁</button>
+        <button id="fullscreenBtn" class="icon-btn" title="단축키: F">⛶ 전체화면</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <!-- 슬라이드 1: 표지 -->
+      <section class="slide cover-slide"
+        data-tip="• 도입: 씨앗이 싹을 틔우고 큰 나무로 자라는 모습을 떠올리게 하며 흥미를 유발합니다.<br>• 준비: 엔트리(playentry.org) [작품 만들기] 화면을 열어 두세요.">
+        <div class="cover-sprites">
+          <img src="assets/tree_1.png" alt="씨앗" />
+          <span style="font-size:28px; color:#64748b; padding-bottom:24px;">➜</span>
+          <img src="assets/tree_3.png" alt="줄기" />
+          <span style="font-size:28px; color:#64748b; padding-bottom:24px;">➜</span>
+          <img src="assets/tree_6.png" alt="큰 나무" />
+        </div>
+        <div class="cover-unit">5학년 실과 · 교과서 112~113쪽</div>
+        <h1 class="cover-title">씨앗이 나무로 자라는<br>애니메이션 만들기</h1>
+        <div class="goal-box">🎯 순차 구조 · 반복 구조로 움직이는 그림 만들기</div>
+      </section>
+
+      <!-- 슬라이드 2: 완성본 GIF & 6장의 그림 -->
+      <section class="slide"
+        data-tip="• 교사가 말로 설명하기: '현재 상태(씨앗이 자라는 걸 표현하고 싶음) → 필요한 요소(6장의 그림) → 목표 상태(순서대로 바뀌며 자라는 모습)'를 완성본 GIF와 6장의 그림을 보며 함께 짚어 주세요.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">1단계 · 문제 분석</span>
+            <h2 class="slide-title">오늘 우리가 만들 완성본이에요!</h2>
+          </div>
+          <span class="page-ref">교과서 112쪽</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2" style="align-items:center;">
+            <div class="card green" style="padding:14px;">
+              <div class="card-title" style="font-size:19px;">🎬 최종 완성본 (자동 재생)</div>
+              <div style="border:2px solid #86efac; border-radius:14px; overflow:hidden; margin-top:4px;">
+                <img src="assets/tree_growth.gif" alt="나무 성장 GIF" style="width:100%; height:235px; object-fit:cover; display:block;" />
+              </div>
+            </div>
+            <div class="card amber" style="padding:14px;">
+              <div class="card-title" style="font-size:19px;">🖼️ 필요한 그림 6장</div>
+              <div class="sprite-strip">
+                <div class="sprite-chip"><img src="assets/tree_1.png" alt="1" />1. 씨앗</div>
+                <div class="sprite-chip"><img src="assets/tree_2.png" alt="2" />2. 새싹</div>
+                <div class="sprite-chip"><img src="assets/tree_3.png" alt="3" />3. 줄기</div>
+                <div class="sprite-chip"><img src="assets/tree_4.png" alt="4" />4. 작은나무</div>
+                <div class="sprite-chip"><img src="assets/tree_5.png" alt="5" />5. 중간나무</div>
+                <div class="sprite-chip"><img src="assets/tree_6.png" alt="6" />6. 큰 나무</div>
+              </div>
+            </div>
+          </div>
+          <div class="flow-pill">
+            <span style="color:#1d4ed8;">📌 현재: 표현하고 싶음</span>
+            <span>➜</span>
+            <span style="color:#b45309;">🧩 요소: 6장의 성장 그림</span>
+            <span>➜</span>
+            <span style="color:#047857;">🎯 목표: 순서대로 자라는 나무</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 3: 알고리즘 & 무대 준비 -->
+      <section class="slide"
+        data-tip="• 엔트리 기본 오브젝트(엔트리봇)와 기본 블록은 삭제하고 시작합니다.<br>• [묶음] 나무 키우기 크기를 200%로 키우면 더 잘 보입니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">2~3단계 · 준비하기</span>
+            <h2 class="slide-title">순서를 정하고 무대를 꾸며요</h2>
+          </div>
+          <span class="page-ref">교과서 112쪽</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card purple" style="justify-content:center; gap:16px;">
+              <div class="card-title">📝 순서 정하기 (알고리즘)</div>
+              <div class="step-chips">
+                <span class="step-chip">1. 씨앗</span>
+                <span class="step-chip">2. 새싹</span>
+                <span class="step-chip">3. 줄기</span>
+                <span class="step-chip">4. 작은 나무</span>
+                <span class="step-chip">5. 중간 나무</span>
+                <span class="step-chip">6. 큰 나무</span>
+              </div>
+              <p style="font-size:17px; font-weight:700; color:#5b21b6;">➜ 차례대로 다음 모양으로 바꾸기!</p>
+            </div>
+            <div class="card blue" style="justify-content:center; gap:14px;">
+              <div class="card-title">🖥️ 엔트리 오브젝트 2개 추가</div>
+              <div style="display:flex; gap:12px; align-items:center; background:#fff; padding:12px; border-radius:12px; border:1px solid #bfdbfe;">
+                <img src="assets/bg_hill.png" alt="배경" style="width:90px; height:52px; object-fit:cover; border-radius:8px;" />
+                <div><strong>[배경] 잔디 언덕(1)</strong></div>
+              </div>
+              <div style="display:flex; gap:12px; align-items:center; background:#fff; padding:12px; border-radius:12px; border:1px solid #bfdbfe;">
+                <img src="assets/tree_6.png" alt="나무" style="width:60px; height:56px; object-fit:contain;" />
+                <div><strong>[식물] [묶음] 나무 키우기</strong><br><span style="font-size:15px; color:#2563eb;">크기 200%로 키우기!</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 4: 순차 구조 비교 -->
+      <section class="slide"
+        data-tip="• 1번 모양(씨앗)은 이미 보이므로 2번~6번까지 총 5번만 바꿉니다.<br>• 두 방법 중 '다음 모양으로 바꾸기'를 쓰면 나중에 반복문으로 줄이기 쉽습니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">4단계 · 순차 구조</span>
+            <h2 class="slide-title">모양을 바꾸는 2가지 방법</h2>
+          </div>
+          <span class="page-ref">교과서 112쪽 · 지도서</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">A. 이름 지정해서 바꾸기</div>
+              <div class="block-stack">
+                <div class="eblock b-start">▶ 시작하기 버튼을 클릭했을 때</div>
+                <div class="eblock b-looks"><span class="b-arg">나무 키우기_2 ▼</span> 모양으로 바꾸기</div>
+                <div class="eblock b-looks"><span class="b-arg">나무 키우기_3 ▼</span> 모양으로 바꾸기</div>
+                <div class="eblock b-looks"><span class="b-arg">나무 키우기_4 ▼</span> 모양으로 바꾸기</div>
+                <div class="eblock b-looks"><span class="b-arg">나무 키우기_5 ▼</span> 모양으로 바꾸기</div>
+                <div class="eblock b-looks"><span class="b-arg">나무 키우기_6 ▼</span> 모양으로 바꾸기</div>
+              </div>
+            </div>
+            <div class="card green">
+              <div class="card-title">B. 다음 모양으로 바꾸기 ⭐</div>
+              <div class="block-stack">
+                <div class="eblock b-start">▶ 시작하기 버튼을 클릭했을 때</div>
+                <div class="eblock b-looks">다음 <span class="b-arg">▼</span> 모양으로 바꾸기</div>
+                <div class="eblock b-looks">다음 <span class="b-arg">▼</span> 모양으로 바꾸기</div>
+                <div class="eblock b-looks">다음 <span class="b-arg">▼</span> 모양으로 바꾸기</div>
+                <div class="eblock b-looks">다음 <span class="b-arg">▼</span> 모양으로 바꾸기</div>
+                <div class="eblock b-looks">다음 <span class="b-arg">▼</span> 모양으로 바꾸기</div>
+              </div>
+            </div>
+          </div>
+          <div class="flow-pill" style="background:#fffbeb; border-color:#fde68a; color:#b45309;">
+            💡 <strong>1번(씨앗)</strong>은 처음부터 화면에 보이므로, <strong>2번 → 6번</strong>까지 <strong>5번</strong>만 바꿔요!
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 5: 기다리기 실험 -->
+      <section class="slide"
+        data-tip="• 컴퓨터는 명령을 너무 빨리 실행해서 '기다리기'가 없으면 마지막 큰 나무만 보입니다.<br>• 두 버튼을 눌러 아이들에게 차이를 직접 보여 주세요!">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">핵심 실험 · 기다리기</span>
+            <h2 class="slide-title">왜 '1초 기다리기'가 필요할까요?</h2>
+          </div>
+          <span class="page-ref">교과서 112쪽</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2" style="align-items:center;">
+            <div>
+              <div class="sim-stage">
+                <span class="sim-status" id="treeSimStatus">1단계: 씨앗</span>
+                <img class="tree-sprite" id="treeSimImg" src="assets/tree_1.png" alt="나무 성장" />
+              </div>
+              <div class="sim-controls">
+                <button class="action-btn secondary" id="runFastBtn">⚡ 기다리기 없음</button>
+                <button class="action-btn success" id="runSlowBtn">⏱️ 1초 기다리기 포함</button>
+                <button class="icon-btn" id="resetTreeBtn">🔄</button>
+              </div>
+            </div>
+            <div class="card amber" style="justify-content:center;">
+              <div class="card-title">⏱️ 1초 기다리기 추가!</div>
+              <div class="block-stack">
+                <div class="eblock b-start">▶ 시작하기 버튼을 클릭했을 때</div>
+                <div class="eblock b-flow"><span class="b-arg">1</span> 초 기다리기</div>
+                <div class="eblock b-looks">다음 <span class="b-arg">▼</span> 모양으로 바꾸기</div>
+                <div style="font-size:15px; font-weight:700; color:#b45309; padding:4px;">× 5번 반복!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 6: 반복 구조 -->
+      <section class="slide"
+        data-tip="• 반복되는 2개의 블록(1초 기다리기 + 다음 모양으로 바꾸기)을 찾아 [5번 반복하기]로 감싸도록 지도합니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">5단계 · 반복 구조</span>
+            <h2 class="slide-title">10개 블록을 딱 3개로 줄여요!</h2>
+          </div>
+          <span class="page-ref">교과서 113쪽</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2" style="align-items:center;">
+            <div class="card rose">
+              <div class="card-title">😓 반복하기 전 (10개)</div>
+              <div class="block-stack">
+                <div class="eblock b-start">▶ 시작하기 버튼을 클릭했을 때</div>
+                <div class="eblock b-flow"><span class="b-arg">1</span> 초 기다리기</div>
+                <div class="eblock b-looks">다음 <span class="b-arg">▼</span> 모양으로 바꾸기</div>
+                <div class="eblock b-flow"><span class="b-arg">1</span> 초 기다리기</div>
+                <div class="eblock b-looks">다음 <span class="b-arg">▼</span> 모양으로 바꾸기</div>
+                <div style="font-size:15px; font-weight:700; color:#be123c;">… 계속 똑같은 블록 쌓기!</div>
+              </div>
+            </div>
+            <div class="card green">
+              <div class="card-title">😎 반복하기 후 (3개!)</div>
+              <div class="block-stack">
+                <div class="eblock b-start">▶ 시작하기 버튼을 클릭했을 때</div>
+                <div class="eblock b-flow"><span class="b-arg">5</span> 번 반복하기</div>
+                <div class="b-nested">
+                  <div class="eblock b-flow"><span class="b-arg">1</span> 초 기다리기</div>
+                  <div class="eblock b-looks">다음 <span class="b-arg">▼</span> 모양으로 바꾸기</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 7: 스스로 활동 -->
+      <section class="slide"
+        data-tip="• 교과서 113쪽 [스스로 활동]: [동물] 오브젝트를 추가해 5초 동안 이동 + 10번(0.5초 간격) 모양 바꾸기를 함께 실행합니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">스스로 활동</span>
+            <h2 class="slide-title">움직이는 동물 친구를 추가해요!</h2>
+          </div>
+          <span class="page-ref">교과서 113쪽</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card purple" style="justify-content:center;">
+              <div class="card-title">1️⃣ 5초 동안 이동하기</div>
+              <div class="block-stack">
+                <div class="eblock b-start">▶ 시작하기 버튼을 클릭했을 때</div>
+                <div class="eblock b-move"><span class="b-arg">5</span> 초 동안 x: <span class="b-arg">200</span> y: <span class="b-arg">100</span> 위치로 이동하기</div>
+              </div>
+            </div>
+            <div class="card blue" style="justify-content:center;">
+              <div class="card-title">2️⃣ 움직이는 모습 반복하기</div>
+              <div class="block-stack">
+                <div class="eblock b-start">▶ 시작하기 버튼을 클릭했을 때</div>
+                <div class="eblock b-flow"><span class="b-arg">10</span> 번 반복하기</div>
+                <div class="b-nested">
+                  <div class="eblock b-flow"><span class="b-arg">0.5</span> 초 기다리기</div>
+                  <div class="eblock b-looks">다음 <span class="b-arg">▼</span> 모양으로 바꾸기</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 8: 잠깐 확인 -->
+      <section class="slide"
+        data-tip="• 113쪽 하단 '잠깐 확인' 빈칸 정답을 함께 확인하고, 친구 작품과 비교해 보며 수업을 마무리합니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">마무리 · 잠깐 확인</span>
+            <h2 class="slide-title">오늘 배운 핵심 3가지!</h2>
+          </div>
+          <span class="page-ref">교과서 113쪽</span>
+        </div>
+        <div class="slide-body">
+          <div class="card amber" style="padding: 28px; text-align: center;">
+            <p style="font-size: 24px; font-weight: 800; line-height: 1.8;">
+              명령이나 처리 과정을 모아 놓은 것 =
+              <span class="blank-box" data-answer="프로그래밍">ㅍ ㄹ ㄱ ㄹ ㅁ (클릭)</span>
+            </p>
+          </div>
+          <div class="grid-3">
+            <div class="card blue" style="text-align:center;">
+              <div class="card-title" style="justify-content:center;">1️⃣ 순차</div>
+              <p>위에서 아래로 순서대로!</p>
+            </div>
+            <div class="card amber" style="text-align:center;">
+              <div class="card-title" style="justify-content:center;">2️⃣ 기다리기</div>
+              <p>변화를 눈으로 확인!</p>
+            </div>
+            <div class="card green" style="text-align:center;">
+              <div class="card-title" style="justify-content:center;">3️⃣ 반복</div>
+              <p>같은 명령을 짧게!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside id="teacherTipDrawer" class="teacher-tip-drawer">
+      <div class="teacher-tip-header">
+        <span>👩‍🏫 교사용 지도 팁</span>
+        <button id="tipCloseBtn" class="icon-btn" style="padding:2px 8px; font-size:12px;">닫기</button>
+      </div>
+      <div id="teacherTipContent" class="teacher-tip-content"></div>
+    </aside>
+
+    <footer class="bottom-bar">
+      <div class="shortcut-hint">← / → 이동 · T 교사용 팁 · F 전체화면</div>
+      <div class="progress-wrap"><div id="progressFill" class="progress-fill"></div></div>
+      <div class="nav-controls">
+        <button id="prevBtn" class="nav-btn">◀ 이전</button>
+        <span id="slideCounter" class="slide-counter">1 / 8</span>
+        <button id="nextBtn" class="nav-btn">다음 ▶</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="shared.js"></script>
+  <script>
+    (function () {
+      const stages = [
+        { img: 'assets/tree_1.png', label: '1단계: 씨앗' },
+        { img: 'assets/tree_2.png', label: '2단계: 새싹' },
+        { img: 'assets/tree_3.png', label: '3단계: 줄기' },
+        { img: 'assets/tree_4.png', label: '4단계: 작은 나무' },
+        { img: 'assets/tree_5.png', label: '5단계: 중간 나무' },
+        { img: 'assets/tree_6.png', label: '6단계: 큰 나무' }
+      ];
+      const imgEl = document.getElementById('treeSimImg');
+      const statusEl = document.getElementById('treeSimStatus');
+      let timerId = null;
+
+      function setStage(idx, statusText) {
+        imgEl.src = stages[idx].img;
+        statusEl.textContent = statusText;
+      }
+
+      function clearSim() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      document.getElementById('runFastBtn').addEventListener('click', () => {
+        clearSim();
+        setStage(5, '⚡ 기다리기 없음: 바로 마지막 큰 나무!');
+      });
+
+      document.getElementById('runSlowBtn').addEventListener('click', () => {
+        clearSim();
+        let idx = 0;
+        setStage(0, '⏱️ 1단계: 씨앗');
+        timerId = setInterval(() => {
+          idx += 1;
+          if (idx >= stages.length) {
+            clearSim();
+            statusEl.textContent = '✅ 1초마다 성장 완료!';
+            return;
+          }
+          setStage(idx, `⏱️ ${stages[idx].label}`);
+        }, 1000);
+      });
+
+      document.getElementById('resetTreeBtn').addEventListener('click', () => {
+        clearSim();
+        setStage(0, '1단계: 씨앗');
+      });
+    })();
+  </script>
+</body>
+</html>
