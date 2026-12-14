@@ -150,9 +150,30 @@
         </div>
       </section>
 
-      <!-- 슬라이드 4: 알고리즘 빈칸 채우기 (교과서 115쪽 원문 그대로 + 2단 가독성 강화) -->
+      <!-- 슬라이드 4 (신규): 엔트리 변수 설명 영상 -->
       <section class="slide"
-        data-tip="• 교과서 115쪽 [알고리즘으로 표현하기] 원문 그대로입니다. 왼쪽 순서를 보며 오른쪽 3가지 핵심 개념(변수, 만일, 합쳐서 말하기)을 함께 짚어 주세요.">
+        data-tip="• 알고리즘을 보기 전에 영상을 함께 보며 '변수'가 왜 필요한지(값 저장 상자) 먼저 이해시켜 주세요.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">개념 영상 · 변수 이해하기</span>
+            <h2 class="slide-title">📦 엔트리 '변수'란 무엇일까요?</h2>
+          </div>
+          <span class="page-ref">영상 학습</span>
+        </div>
+        <div class="slide-body" style="align-items:center; gap:12px;">
+          <video controls playsinline preload="metadata" style="width:100%; max-width:820px; max-height:430px; border-radius:16px; border:2px solid #cbd5e1; background:#000; box-shadow: var(--shadow-md);">
+            <source src="assets/entry_variable.mp4" type="video/mp4" />
+            브라우저가 동영상을 지원하지 않습니다.
+          </video>
+          <div style="background:#f5f3ff; border:1.5px solid #ddd6fe; border-radius:12px; padding:10px 20px; font-size:17px; font-weight:800; color:#5b21b6;">
+            💡 변수 = 이름표가 붙어 있는 '값 저장 상자'!
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 5: 알고리즘 빈칸 채우기 (왼쪽: 핵심 개념 / 오른쪽: 엔트리 블록꾸러미 디자인) -->
+      <section class="slide"
+        data-tip="• 왼쪽의 3가지 핵심 개념(변수, 만일 ~라면, 합쳐서 말하기)을 짚어준 뒤, 오른쪽 엔트리 블록 색깔을 보며 알고리즘 빈칸을 클릭해 확인하세요.">
         <div class="slide-header">
           <div>
             <span class="slide-tag">2단계 · 알고리즘으로 표현하기</span>
@@ -161,47 +182,56 @@
           <span class="page-ref">교과서 115쪽</span>
         </div>
         <div class="slide-body">
-          <div style="display:grid; grid-template-columns: 1.55fr 1fr; gap: 22px; align-items: stretch;">
-            <!-- 왼쪽: 적당한 폭 + 큰 글씨 + 들여쓰기 -->
-            <div style="background:#f8fafc; border:1.5px solid #e2e8f0; border-radius:16px; padding:14px 18px; display:flex; flex-direction:column; justify-content:center; gap:5px;">
-              <div style="font-weight:900; font-size:15px; color:#475569;">▶ 시작</div>
-              <div class="algo-row algo-purple" style="padding:7px 14px; font-size:17px;">현재 연도를 묻기</div>
-              <div class="algo-row" style="background:#9333ea; padding:7px 14px; font-size:17px;">[현재 연도]라는 변수에 [대답] 저장하기</div>
-              <div class="algo-row" style="background:#ffffff; border:2px solid #cbd5e1; color:#0f172a; padding:4px 10px; font-size:16px;">
-                <span class="blank-box" data-answer="출생 연도를 묻기" style="width:100%; text-align:left; font-size:16px;">① 빈칸을 클릭하여 확인하세요</span>
-              </div>
-              <div class="algo-row algo-purple" style="padding:7px 14px; font-size:17px;">[출생 연도]라는 변수에 [대답] 저장하기</div>
-              <div class="algo-row algo-purple" style="padding:7px 14px; font-size:17px;">생일이 지났는지 묻기</div>
-              <div class="algo-row algo-blue" style="padding:7px 14px; font-size:17px;">만일 대답이 "예"라면</div>
-              <div style="margin-left:20px; padding-left:10px; border-left:4px solid #2563eb;">
-                <div class="algo-row" style="background:#ffffff; border:2px solid #93c5fd; color:#0f172a; padding:4px 10px;">
-                  <span class="blank-box" data-answer="[현재 연도] - [출생 연도]를 [나이]라는 변수에 저장하기" style="width:100%; text-align:left; font-size:16px;">② 빈칸 클릭 ("예"일 때 계산)</span>
-                </div>
-              </div>
-              <div class="algo-row algo-blue" style="padding:7px 14px; font-size:17px;">만일 대답이 "아니요"라면</div>
-              <div style="margin-left:20px; padding-left:10px; border-left:4px solid #2563eb;">
-                <div class="algo-row" style="background:#ffffff; border:2px solid #93c5fd; color:#0f172a; padding:4px 10px;">
-                  <span class="blank-box" data-answer="[현재 연도] - [출생 연도] - 1을 [나이]라는 변수에 저장하기" style="width:100%; text-align:left; font-size:16px;">③ 빈칸 클릭 ("아니요"일 때 계산)</span>
-                </div>
-              </div>
-              <div class="algo-row algo-amber" style="padding:7px 14px; font-size:17px;">[나이]의 값과 "살입니다."를 합쳐서 말하기</div>
-              <div style="font-weight:900; font-size:15px; color:#475569;">■ 끝</div>
-            </div>
-
-            <!-- 오른쪽: 핵심 개념 3가지 -->
+          <div style="display:grid; grid-template-columns: 1fr 1.65fr; gap: 20px; align-items: stretch;">
+            <!-- 왼쪽: 핵심 개념 3가지 -->
             <div style="display:flex; flex-direction:column; justify-content:center; gap:14px;">
               <div class="card purple" style="padding:16px 18px;">
-                <div class="card-title" style="font-size:19px;">📦 변수 (값 저장 상자)</div>
-                <p style="font-size:16px;">숫자나 문자를 담아 두는 공간!<br><code>[현재 연도]</code> <code>[출생 연도]</code> <code>[나이]</code></p>
+                <div class="card-title" style="font-size:19px;">📦 변수 <span class="eblock b-data" style="font-size:12px; padding:3px 9px;">자료</span></div>
+                <p style="font-size:16px;">숫자나 문자를 담아 두는 상자!<br><code>[현재 연도]</code> <code>[출생 연도]</code> <code>[나이]</code></p>
               </div>
               <div class="card blue" style="padding:16px 18px;">
-                <div class="card-title" style="font-size:19px;">🔀 만일 ~라면 (선택)</div>
+                <div class="card-title" style="font-size:19px;">🔀 만일 ~라면 <span class="eblock b-flow" style="font-size:12px; padding:3px 9px;">흐름</span></div>
                 <p style="font-size:16px;">대답이 <strong>"예"</strong>인지 <strong>"아니요"</strong>인지에 따라 다른 계산을 해요!</p>
               </div>
               <div class="card amber" style="padding:16px 18px;">
-                <div class="card-title" style="font-size:19px;">💬 합쳐서 말하기</div>
+                <div class="card-title" style="font-size:19px;">💬 합쳐서 말하기 <span class="eblock b-looks" style="font-size:12px; padding:3px 9px;">생김새</span></div>
                 <p style="font-size:16px;"><code>[나이]</code> 값 + <code>"살입니다."</code>를 이어 붙여 말해요!</p>
               </div>
+            </div>
+
+            <!-- 오른쪽: 엔트리 블록꾸러미와 동일한 색상·디자인의 알고리즘 -->
+            <div class="block-stack" style="justify-content:center; gap:5px; padding:14px 18px; width:100%;">
+              <div class="eblock b-start" style="font-size:14px; padding:6px 14px;">▶ 시작</div>
+              <div class="eblock b-data" style="font-size:14px; padding:6px 14px;"><span class="b-arg">현재 연도</span> 를 묻기</div>
+              <div class="eblock b-data" style="font-size:14px; padding:6px 14px;"><span class="b-arg">현재 연도 ▼</span> 라는 변수에 <span class="b-arg">대답</span> 저장하기</div>
+              <div class="eblock b-data" style="font-size:14px; padding:5px 12px; background:#a82e9b;">
+                <span class="blank-box" data-answer="출생 연도를 묻기" style="font-size:14px; padding:2px 12px; min-width:210px;">① 빈칸을 클릭하여 확인</span>
+              </div>
+              <div class="eblock b-data" style="font-size:14px; padding:6px 14px;"><span class="b-arg">출생 연도 ▼</span> 라는 변수에 <span class="b-arg">대답</span> 저장하기</div>
+              <div class="eblock b-data" style="font-size:14px; padding:6px 14px;"><span class="b-arg">생일이 지났는지</span> 묻기</div>
+
+              <div class="eblock b-flow" style="font-size:14px; padding:6px 14px;">
+                만일 <span class="eblock b-judge" style="box-shadow:none; font-size:13px; padding:2px 10px;">대답 = "예"</span> 라면
+              </div>
+              <div class="b-nested" style="width:calc(100% - 20px);">
+                <div class="eblock b-data" style="font-size:14px; padding:5px 12px;">
+                  <span class="blank-box" data-answer="[현재 연도] - [출생 연도]를 [나이]라는 변수에 저장하기" style="font-size:13.5px; padding:2px 10px; min-width:260px;">② 빈칸을 클릭하여 확인</span>
+                </div>
+              </div>
+
+              <div class="eblock b-flow" style="font-size:14px; padding:6px 14px;">
+                만일 <span class="eblock b-judge" style="box-shadow:none; font-size:13px; padding:2px 10px;">대답 = "아니요"</span> 라면
+              </div>
+              <div class="b-nested" style="width:calc(100% - 20px);">
+                <div class="eblock b-data" style="font-size:14px; padding:5px 12px;">
+                  <span class="blank-box" data-answer="[현재 연도] - [출생 연도] - 1을 [나이]라는 변수에 저장하기" style="font-size:13.5px; padding:2px 10px; min-width:260px;">③ 빈칸을 클릭하여 확인</span>
+                </div>
+              </div>
+
+              <div class="eblock b-looks" style="font-size:14px; padding:6px 14px;">
+                <span class="eblock b-calc" style="box-shadow:none; font-size:13px; padding:2px 10px;"><span class="b-arg">나이</span> 의 값과 <span class="b-arg">"살입니다."</span> 를 합쳐서</span> 말하기
+              </div>
+              <div class="eblock b-start" style="font-size:14px; padding:5px 14px; border-radius:8px 8px 16px 16px; background:#475569;">■ 끝</div>
             </div>
           </div>
         </div>
@@ -382,7 +412,7 @@
       <div class="progress-wrap"><div id="progressFill" class="progress-fill"></div></div>
       <div class="nav-controls">
         <button id="prevBtn" class="nav-btn">◀ 이전</button>
-        <span id="slideCounter" class="slide-counter">1 / 9</span>
+        <span id="slideCounter" class="slide-counter">1 / 10</span>
         <button id="nextBtn" class="nav-btn">다음 ▶</button>
       </div>
     </footer>
