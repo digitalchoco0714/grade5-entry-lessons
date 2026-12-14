@@ -150,9 +150,9 @@
         </div>
       </section>
 
-      <!-- 슬라이드 4: 알고리즘 빈칸 채우기 (교과서 115쪽 원문 그대로) -->
+      <!-- 슬라이드 4: 알고리즘 빈칸 채우기 (교과서 115쪽 원문 그대로 + 2단 가독성 강화) -->
       <section class="slide"
-        data-tip="• 교과서 115쪽 [알고리즘으로 표현하기] 원문 그대로입니다. '시작'부터 '끝'까지 한 줄씩 읽으며 [변수], [만일 ~라면], [합쳐서 말하기] 개념을 짚어 주세요.">
+        data-tip="• 교과서 115쪽 [알고리즘으로 표현하기] 원문 그대로입니다. 왼쪽 순서를 보며 오른쪽 3가지 핵심 개념(변수, 만일, 합쳐서 말하기)을 함께 짚어 주세요.">
         <div class="slide-header">
           <div>
             <span class="slide-tag">2단계 · 알고리즘으로 표현하기</span>
@@ -160,27 +160,50 @@
           </div>
           <span class="page-ref">교과서 115쪽</span>
         </div>
-        <div class="slide-body" style="gap:6px;">
-          <div style="font-weight:900; font-size:15px; color:#334155;">시작</div>
-          <div class="algo-list" style="gap:5px;">
-            <div class="algo-row algo-purple" style="padding:7px 14px; font-size:15px;">현재 연도를 묻기</div>
-            <div class="algo-row" style="background:#9333ea; padding:7px 14px; font-size:15px;">[현재 연도]라는 변수에 [대답] 저장하기</div>
-            <div class="algo-row" style="background:#f8fafc; border:2px solid #cbd5e1; color:#0f172a; padding:5px 14px; font-size:15px;">
-              <span class="blank-box" data-answer="출생 연도를 묻기" style="width:100%; text-align:left;">① 빈칸을 클릭하여 확인하세요</span>
+        <div class="slide-body">
+          <div style="display:grid; grid-template-columns: 1.55fr 1fr; gap: 22px; align-items: stretch;">
+            <!-- 왼쪽: 적당한 폭 + 큰 글씨 + 들여쓰기 -->
+            <div style="background:#f8fafc; border:1.5px solid #e2e8f0; border-radius:16px; padding:14px 18px; display:flex; flex-direction:column; justify-content:center; gap:5px;">
+              <div style="font-weight:900; font-size:15px; color:#475569;">▶ 시작</div>
+              <div class="algo-row algo-purple" style="padding:7px 14px; font-size:17px;">현재 연도를 묻기</div>
+              <div class="algo-row" style="background:#9333ea; padding:7px 14px; font-size:17px;">[현재 연도]라는 변수에 [대답] 저장하기</div>
+              <div class="algo-row" style="background:#ffffff; border:2px solid #cbd5e1; color:#0f172a; padding:4px 10px; font-size:16px;">
+                <span class="blank-box" data-answer="출생 연도를 묻기" style="width:100%; text-align:left; font-size:16px;">① 빈칸을 클릭하여 확인하세요</span>
+              </div>
+              <div class="algo-row algo-purple" style="padding:7px 14px; font-size:17px;">[출생 연도]라는 변수에 [대답] 저장하기</div>
+              <div class="algo-row algo-purple" style="padding:7px 14px; font-size:17px;">생일이 지났는지 묻기</div>
+              <div class="algo-row algo-blue" style="padding:7px 14px; font-size:17px;">만일 대답이 "예"라면</div>
+              <div style="margin-left:20px; padding-left:10px; border-left:4px solid #2563eb;">
+                <div class="algo-row" style="background:#ffffff; border:2px solid #93c5fd; color:#0f172a; padding:4px 10px;">
+                  <span class="blank-box" data-answer="[현재 연도] - [출생 연도]를 [나이]라는 변수에 저장하기" style="width:100%; text-align:left; font-size:16px;">② 빈칸 클릭 ("예"일 때 계산)</span>
+                </div>
+              </div>
+              <div class="algo-row algo-blue" style="padding:7px 14px; font-size:17px;">만일 대답이 "아니요"라면</div>
+              <div style="margin-left:20px; padding-left:10px; border-left:4px solid #2563eb;">
+                <div class="algo-row" style="background:#ffffff; border:2px solid #93c5fd; color:#0f172a; padding:4px 10px;">
+                  <span class="blank-box" data-answer="[현재 연도] - [출생 연도] - 1을 [나이]라는 변수에 저장하기" style="width:100%; text-align:left; font-size:16px;">③ 빈칸 클릭 ("아니요"일 때 계산)</span>
+                </div>
+              </div>
+              <div class="algo-row algo-amber" style="padding:7px 14px; font-size:17px;">[나이]의 값과 "살입니다."를 합쳐서 말하기</div>
+              <div style="font-weight:900; font-size:15px; color:#475569;">■ 끝</div>
             </div>
-            <div class="algo-row algo-purple" style="padding:7px 14px; font-size:15px;">[출생 연도]라는 변수에 [대답] 저장하기</div>
-            <div class="algo-row algo-purple" style="padding:7px 14px; font-size:15px;">생일이 지났는지 묻기</div>
-            <div class="algo-row algo-blue" style="padding:7px 14px; font-size:15px;">만일 대답이 "예"라면</div>
-            <div class="algo-row" style="background:#f8fafc; border:2px solid #cbd5e1; color:#0f172a; padding:5px 14px; font-size:15px;">
-              <span class="blank-box" data-answer="[현재 연도] - [출생 연도]를 [나이]라는 변수에 저장하기" style="width:100%; text-align:left;">② 빈칸을 클릭하여 확인하세요</span>
+
+            <!-- 오른쪽: 핵심 개념 3가지 -->
+            <div style="display:flex; flex-direction:column; justify-content:center; gap:14px;">
+              <div class="card purple" style="padding:16px 18px;">
+                <div class="card-title" style="font-size:19px;">📦 변수 (값 저장 상자)</div>
+                <p style="font-size:16px;">숫자나 문자를 담아 두는 공간!<br><code>[현재 연도]</code> <code>[출생 연도]</code> <code>[나이]</code></p>
+              </div>
+              <div class="card blue" style="padding:16px 18px;">
+                <div class="card-title" style="font-size:19px;">🔀 만일 ~라면 (선택)</div>
+                <p style="font-size:16px;">대답이 <strong>"예"</strong>인지 <strong>"아니요"</strong>인지에 따라 다른 계산을 해요!</p>
+              </div>
+              <div class="card amber" style="padding:16px 18px;">
+                <div class="card-title" style="font-size:19px;">💬 합쳐서 말하기</div>
+                <p style="font-size:16px;"><code>[나이]</code> 값 + <code>"살입니다."</code>를 이어 붙여 말해요!</p>
+              </div>
             </div>
-            <div class="algo-row algo-blue" style="padding:7px 14px; font-size:15px;">만일 대답이 "아니요"라면</div>
-            <div class="algo-row" style="background:#f8fafc; border:2px solid #cbd5e1; color:#0f172a; padding:5px 14px; font-size:15px;">
-              <span class="blank-box" data-answer="[현재 연도] - [출생 연도] - 1을 [나이]라는 변수에 저장하기" style="width:100%; text-align:left;">③ 빈칸을 클릭하여 확인하세요</span>
-            </div>
-            <div class="algo-row algo-amber" style="padding:7px 14px; font-size:15px;">[나이]의 값과 "살입니다."를 합쳐서 말하기</div>
           </div>
-          <div style="font-weight:900; font-size:15px; color:#334155;">끝</div>
         </div>
       </section>
 
