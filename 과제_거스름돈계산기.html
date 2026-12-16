@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>과제 | 거스름돈을 알려 주는 프로그램</title>
+  <link rel="stylesheet" href="shared.css?v=2" />
+  <style>
+    .big-formula {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 20px;
+      font-weight: 900;
+      text-align: center;
+    }
+    .sim-box {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sim-field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .sim-field input {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1.5px solid #94a3b8;
+      font-size: 17px;
+      font-weight: 700;
+      width: 150px;
+    }
+    .speech-bubble {
+      background: #ffffff;
+      border: 3px solid #2563eb;
+      border-radius: 20px;
+      padding: 18px 24px;
+      font-size: 23px;
+      font-weight: 900;
+      color: #1e40af;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <header class="top-bar">
+      <div class="top-left">
+        <a class="home-btn" href="index.html">🏠 목록</a>
+        <div class="top-tabs">
+          <a class="top-tab" href="1차시_나무키우기.html">1차시</a>
+          <a class="top-tab" href="2차시_만나이계산기.html">2차시</a>
+          <a class="top-tab" href="3차시_실생활문제해결.html">3차시</a>
+          <a class="top-tab active task" href="과제_거스름돈계산기.html">💰 과제</a>
+        </div>
+        <span class="lesson-title-top">거스름돈을 알려 주는 프로그램</span>
+      </div>
+      <div class="top-right">
+        <button id="tipToggleBtn" class="icon-btn" title="단축키: T">👩‍🏫 교사용 팁</button>
+        <button id="fullscreenBtn" class="icon-btn" title="단축키: F">⛶ 전체화면</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <!-- 슬라이드 1: 표지 -->
+      <section class="slide cover-slide"
+        data-tip="• 2~3차시에서 배운 [묻고 대답 기다리기], [변수], [계산], [글자 합치기]를 모두 활용해 스스로 완성하는 과제입니다.">
+        <div class="cover-emoji">🛒 💰 ✏️</div>
+        <div class="cover-unit" style="background:#fef3c7; color:#b45309;">스스로 해보기 · 개별 과제</div>
+        <h1 class="cover-title">거스름돈을 알려 주는<br>프로그램 만들기</h1>
+        <div class="goal-box">🎯 변수 · 입력 · 뺄셈 · 글자 합치기로 나만의 계산기 완성하기</div>
+      </section>
+
+      <!-- 슬라이드 2: 문제 이해 & 분석 -->
+      <section class="slide"
+        data-tip="• 오브젝트는 [소피]와 배경 [문구점]을 추가하도록 안내하세요.<br>• 처음 돈과 물건 값을 입력받아 거스름돈을 계산하는 문제입니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">1단계 · 문제 분석</span>
+            <h2 class="slide-title">💰 문구점에서 거스름돈을 계산해요!</h2>
+          </div>
+          <span class="page-ref">과제 안내</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card amber" style="justify-content:center; gap:14px;">
+              <div class="card-title">📐 핵심 공식 &amp; 준비물</div>
+              <div class="big-formula" style="color:#b45309; font-size:20px;">
+                거스름돈 = 처음 돈 - 물건 값
+              </div>
+              <p style="font-size:16px;"><strong>🖼️ 오브젝트:</strong> 캐릭터 <code>소피</code> · 배경 <code>문구점</code></p>
+            </div>
+            <div class="card" style="justify-content:center; gap:16px;">
+              <div class="card-title">🔍 문제 분석하기</div>
+              <p><strong>📌 현재 상태:</strong><br>물건을 사고 남은 거스름돈을 바로 알기 어려운 상태</p>
+              <p><strong>🎯 목표 상태:</strong><br>처음 돈과 물건 값을 입력하면 거스름돈을 알려주는 상태<br>
+                <span style="display:inline-block; margin-top:6px; background:#ecfdf5; color:#047857; border:1.5px solid #a7f3d0; padding:4px 10px; border-radius:8px; font-weight:800; font-size:15px;">예) 5000원, 3200원 ➜ "거스름돈은 1800원이야."</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 3: 완성본 동작 미리 보기 -->
+      <section class="slide"
+        data-tip="• 먼저 완성본이 어떻게 동작하는지 직접 숫자를 바꿔 보며 목표를 확인한 뒤, 다음 페이지에서 코드를 설계하게 합니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">2단계 · 완성본 미리 보기</span>
+            <h2 class="slide-title">내가 만든 프로그램이 이렇게 작동해야 해요!</h2>
+          </div>
+          <span class="page-ref">실행 결과 예시</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2" style="align-items:center;">
+            <div class="sim-box">
+              <div class="sim-field"><label for="initMoneyInput">갖고 있는 돈 (원)</label><input id="initMoneyInput" type="number" value="5000" /></div>
+              <div class="sim-field"><label for="itemPriceInput">물건의 가격 (원)</label><input id="itemPriceInput" type="number" value="3200" /></div>
+              <button class="action-btn" id="calcChangeBtn">▶ 계산해 보기</button>
+            </div>
+            <div class="card blue" style="justify-content:center; align-items:center; gap:14px;">
+              <div style="font-size:52px;">🤖</div>
+              <div class="speech-bubble" id="changeBubble">거스름돈은 1800원이야.</div>
+              <p id="changeFormula" style="font-size:16px; font-weight:800; color:#475569;">5000 - 3200 = 1800원</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 4: 필요한 변수 & 알고리즘 -->
+      <section class="slide"
+        data-tip="• [처음 돈]과 [물건 값]은 실행 화면에 '보이기', [거스름돈]은 말풍선으로 알려주므로 '숨기기'로 설정할 수 있습니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">3단계 · 변수 &amp; 알고리즘</span>
+            <h2 class="slide-title">무엇을 변수로 만들고, 어떤 순서로 짤까요?</h2>
+          </div>
+          <span class="page-ref">스스로 생각하기</span>
+        </div>
+        <div class="slide-body" style="gap:10px;">
+          <div class="card purple" style="padding:10px 18px; flex-direction:row; align-items:center; justify-content:space-between; gap:12px;">
+            <span style="font-weight:800; font-size:17px; color:#5b21b6;">📦 무엇을 변수로 만들어야 할까요? (3개)</span>
+            <span class="blank-box" data-answer="[처음 돈], [물건 값], [거스름돈]" style="font-size:16px; min-width:220px;">확인</span>
+          </div>
+          <div style="background:#ffffff; border:2px solid #e2e8f0; border-radius:16px; padding:16px 24px; display:flex; flex-direction:column; gap:8px; font-size:17px; line-height:1.55; color:#1e293b;">
+            <div style="font-weight:900; font-size:15px; color:#64748b;">▶ 시작</div>
+            <div><strong>1.</strong> "거스름돈을 알려 줄게." 를 2초 동안 말하기</div>
+            <div><strong>2.</strong> "갖고 있는 돈은?" 묻고 대답을 <strong>[처음 돈]</strong> 변수에 저장하기</div>
+            <div><strong>3.</strong> "물건의 가격은?" 묻고 대답을 <strong>[물건 값]</strong> 변수에 저장하기</div>
+            <div><strong>4.</strong> <strong>[처음 돈] - [물건 값]</strong>을 계산해 <strong>[거스름돈]</strong> 변수에 저장하기</div>
+            <div><strong>5.</strong> "거스름돈은 " + <strong>[거스름돈]</strong> + "원이야." 를 합쳐서 말하기</div>
+            <div style="font-weight:900; font-size:15px; color:#64748b;">■ 끝</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 5: 최종 정답 블록 코드 -->
+      <section class="slide"
+        data-tip="• 마지막 말하기 블록은 [글자 합치기] 블록을 2번 겹쳐서 '거스름돈은 ' + [거스름돈 값] + '원이야.'를 이어 붙입니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">최종 답안 · 엔트리 블록</span>
+            <h2 class="slide-title">✅ 거스름돈 프로그램 정답 코드</h2>
+          </div>
+          <span class="page-ref">정답 확인</span>
+        </div>
+        <div class="slide-body" style="gap:10px;">
+          <div class="card amber" style="padding:8px 16px; text-align:center;">
+            <p style="font-size:15px; font-weight:800; color:#b45309;">💡 먼저 스스로 만들어 보고, 막힐 때 <strong>▶ 시작하기</strong>를 눌러 확인하세요!</p>
+          </div>
+          <div class="block-stack reveal-stack" style="width:100%; gap:3px; padding:14px 16px;">
+            <div class="eblock b-start clickable" style="font-size:14px;">▶ 시작하기 버튼을 클릭했을 때</div>
+            <div class="eblock b-looks step-block step-hidden" style="font-size:13.5px;"><span class="b-arg">거스름돈을 알려 줄게.</span> 을(를) <span class="b-arg">2</span> 초 동안 <span class="b-arg" style="background:#a8283b; color:#fff; border-color:#881337;">말하기 ▼</span></div>
+            <div class="eblock b-data step-block step-hidden" style="font-size:13.5px;"><span class="b-arg">갖고 있는 돈은?</span> 을(를) 묻고 대답 기다리기</div>
+            <div class="eblock b-data step-block step-hidden" style="font-size:13.5px;"><span class="b-var">처음 돈 ▼</span> 을(를) <span class="b-var">대답</span> (으)로 정하기</div>
+            <div class="eblock b-data step-block step-hidden" style="font-size:13.5px;"><span class="b-arg">물건의 가격은?</span> 을(를) 묻고 대답 기다리기</div>
+            <div class="eblock b-data step-block step-hidden" style="font-size:13.5px;"><span class="b-var">물건 값 ▼</span> 을(를) <span class="b-var">대답</span> (으)로 정하기</div>
+            <div class="eblock b-data step-block step-hidden" style="font-size:13.5px;">
+              <span class="b-var">거스름돈 ▼</span> 을(를)
+              <span class="eblock b-calc" style="box-shadow:none; padding:2px 8px;"><span class="b-var">처음 돈 ▼ 값</span> - <span class="b-var">물건 값 ▼ 값</span></span>
+              (으)로 정하기
+            </div>
+            <div class="eblock b-looks step-block step-hidden" style="font-size:13px;">
+              <span class="eblock b-calc" style="box-shadow:none; padding:2px 8px;">
+                <span class="b-arg">거스름돈은 </span> 과(와)
+                <span class="eblock b-calc" style="box-shadow:none; border:1px solid #fff; padding:2px 6px;"><span class="b-var">거스름돈 ▼ 값</span> 과(와) <span class="b-arg">원이야.</span> 을(를) 합친 값</span>
+                을(를) 합친 값
+              </span>
+              을(를) <span class="b-arg">4</span> 초 동안 <span class="b-arg" style="background:#a8283b; color:#fff; border-color:#881337;">말하기 ▼</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside id="teacherTipDrawer" class="teacher-tip-drawer">
+      <div class="teacher-tip-header">
+        <span>👩‍🏫 교사용 지도 팁</span>
+        <button id="tipCloseBtn" class="icon-btn" style="padding:2px 8px; font-size:12px;">닫기</button>
+      </div>
+      <div id="teacherTipContent" class="teacher-tip-content"></div>
+    </aside>
+
+    <footer class="bottom-bar">
+      <div class="shortcut-hint">← / → 이동 · T 교사용 팁 · F 전체화면</div>
+      <div class="progress-wrap"><div id="progressFill" class="progress-fill"></div></div>
+      <div class="nav-controls">
+        <button id="prevBtn" class="nav-btn">◀ 이전</button>
+        <span id="slideCounter" class="slide-counter">1 / 5</span>
+        <button id="nextBtn" class="nav-btn">다음 ▶</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="shared.js"></script>
+  <script>
+    (function () {
+      const initEl = document.getElementById('initMoneyInput');
+      const priceEl = document.getElementById('itemPriceInput');
+      const bubbleEl = document.getElementById('changeBubble');
+      const formulaEl = document.getElementById('changeFormula');
+
+      document.getElementById('calcChangeBtn').addEventListener('click', () => {
+        const initM = parseInt(initEl.value, 10);
+        const price = parseInt(priceEl.value, 10);
+        if (Number.isNaN(initM) || Number.isNaN(price)) {
+          bubbleEl.textContent = '금액을 숫자로 입력해 주세요!';
+          formulaEl.textContent = '';
+          return;
+        }
+        const change = initM - price;
+        bubbleEl.textContent = `거스름돈은 ${change}원이야.`;
+        formulaEl.textContent = `${initM} - ${price} = ${change}원`;
+      });
+
+      document.querySelectorAll('.reveal-stack').forEach((stack) => {
+        const startBlock = stack.querySelector('.b-start.clickable');
+        const stepBlocks = Array.from(stack.querySelectorAll('.step-block'));
+        let timer = null;
+
+        startBlock.addEventListener('click', () => {
+          if (timer) {
+            clearInterval(timer);
+            timer = null;
+          }
+          const isAllShown = stepBlocks.every((el) => !el.classList.contains('step-hidden'));
+          if (isAllShown) {
+            stepBlocks.forEach((el) => {
+              el.classList.remove('step-shown');
+              el.classList.add('step-hidden');
+            });
+            return;
+          }
+          let idx = 0;
+          stepBlocks.forEach((el) => {
+            el.classList.remove('step-shown');
+            el.classList.add('step-hidden');
+          });
+          if (stepBlocks.length > 0) {
+            stepBlocks[0].classList.remove('step-hidden');
+            stepBlocks[0].classList.add('step-shown');
+            idx = 1;
+          }
+          timer = setInterval(() => {
+            if (idx >= stepBlocks.length) {
+              clearInterval(timer);
+              timer = null;
+              return;
+            }
+            stepBlocks[idx].classList.remove('step-hidden');
+            stepBlocks[idx].classList.add('step-shown');
+            idx += 1;
+          }, 350);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
