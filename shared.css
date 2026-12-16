@@ -188,9 +188,9 @@ body {
 .slide {
   display: none;
   width: 100%;
-  max-width: 1200px;
+  max-width: 1320px;
   height: 100%;
-  max-height: 700px;
+  max-height: 760px;
   background-color: #ffffff;
   background-image:
     radial-gradient(circle at 96% 8%, rgba(191, 219, 254, 0.35) 0%, transparent 26%),
@@ -238,7 +238,7 @@ body {
 }
 
 .slide-title {
-  font-size: 32px;
+  font-size: 36px;
   font-weight: 900;
   color: var(--text-dark);
   line-height: 1.25;
@@ -348,7 +348,7 @@ body {
 .card.rose { background: #fff1f2; border-color: #fecdd3; box-shadow: 0 4px 0 #ffe4e6; }
 
 .card-title {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 800;
   display: flex;
   align-items: center;
@@ -356,7 +356,7 @@ body {
 }
 
 .card p, .card li {
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.55;
   color: #1e293b;
 }
@@ -384,11 +384,11 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 16px;
+  padding: 9px 17px;
   border-radius: 10px;
   color: #ffffff;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 17px;
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
   flex-wrap: wrap;
 }
@@ -600,6 +600,30 @@ body {
 .shortcut-hint {
   font-size: 13px;
   color: #64748b;
+}
+
+/* 전체화면 및 대형 스크린(교실 TV·프로젝터) 글씨·블록 확대 */
+:fullscreen .stage {
+  padding: 16px 24px 72px;
+}
+
+:fullscreen .slide {
+  max-width: 94vw;
+  max-height: calc(100vh - 140px);
+}
+
+:fullscreen .slide-title {
+  font-size: 40px;
+}
+
+:fullscreen .slide-body {
+  zoom: 1.18;
+}
+
+@media (min-width: 1500px) and (min-height: 860px) {
+  .slide-body {
+    zoom: 1.12;
+  }
 }
 
 @media (max-width: 900px) {
