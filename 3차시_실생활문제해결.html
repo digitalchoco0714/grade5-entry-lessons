@@ -159,17 +159,17 @@
         </div>
       </section>
 
-      <!-- 슬라이드 5: 활동 2 알고리즘 & 엔트리 블록 + 계산기 -->
+      <!-- 슬라이드 6: 활동 2 필요변수 + 미리 계산 + 글 알고리즘 -->
       <section class="slide"
-        data-tip="• 필요한 변수([표준 체중], [칼로리])를 먼저 확인한 뒤, '▶ 시작하기 버튼을 클릭했을 때'를 눌러 블록을 순서대로 보여주세요.<br>• 오른쪽 미니 계산기로 학생들이 자신의 키를 넣어 결과를 미리 확인해 볼 수 있습니다.">
+        data-tip="• 필요한 변수([표준 체중], [칼로리])를 확인하고, 자신의 키로 미리 계산해 본 뒤 글로 된 알고리즘을 함께 읽어 보세요.">
         <div class="slide-header">
           <div>
-            <span class="slide-tag">활동 2 · 알고리즘 &amp; 블록</span>
-            <h2 class="slide-title">🥗 하루 권장 칼로리 계산기</h2>
+            <span class="slide-tag">활동 2 · 변수 &amp; 알고리즘</span>
+            <h2 class="slide-title">🥗 칼로리 계산 순서를 정리해 보아요!</h2>
           </div>
           <span class="page-ref">교과서 117쪽</span>
         </div>
-        <div class="slide-body" style="gap:12px;">
+        <div class="slide-body" style="gap:10px;">
           <div class="grid-2" style="gap:14px;">
             <div class="card purple" style="padding:12px 18px; flex-direction:row; align-items:center; justify-content:space-between; gap:10px;">
               <span style="font-weight:800; font-size:16px; color:#5b21b6;">📦 필요한 변수는?</span>
@@ -188,12 +188,34 @@
               </div>
             </div>
           </div>
+          <div style="background:#ffffff; border:2px solid #e2e8f0; border-radius:16px; padding:14px 24px; display:flex; flex-direction:column; gap:7px; font-size:17px; line-height:1.55; color:#1e293b;">
+            <div style="font-weight:900; font-size:15px; color:#64748b;">▶ 시작</div>
+            <div><strong>1.</strong> "키(cm)를 입력하세요." 을(를) 묻고 기다리기</div>
+            <div><strong>2.</strong> ([대답] - 100) × 0.9를 계산해 [표준 체중] 변수에 저장하기</div>
+            <div><strong>3.</strong> [표준 체중] × 30을 계산해 [칼로리] 변수에 저장하기</div>
+            <div><strong>4.</strong> [칼로리]의 값과 "kcal입니다."을(를) 합쳐서 말하기</div>
+            <div style="font-weight:900; font-size:15px; color:#64748b;">■ 끝</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 7: 활동 2 엔트리 블록 (시작하기 클릭 시 순차 등장) -->
+      <section class="slide"
+        data-tip="• '▶ 시작하기 버튼을 클릭했을 때' 블록을 누르면 아래 칼로리 계산 블록들이 순서대로 나타납니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">활동 2 · 엔트리 블록</span>
+            <h2 class="slide-title">🥗 하루 권장 칼로리 블록을 조립해요!</h2>
+          </div>
+          <span class="page-ref">교과서 117쪽</span>
+        </div>
+        <div class="slide-body">
           <div class="block-stack reveal-stack" style="width:100%; gap:4px;">
             <div class="eblock b-start clickable">▶ 시작하기 버튼을 클릭했을 때</div>
             <div class="eblock b-data step-block step-hidden"><span class="b-arg">키(cm)를 입력하세요.</span> 을(를) 묻고 대답 기다리기</div>
-            <div class="eblock b-data step-block step-hidden"><span class="b-var">표준 체중 ▼</span> 을(를) <span class="eblock b-calc" style="box-shadow:none; padding:3px 8px;"><span class="eblock b-calc" style="box-shadow:none; border:1px solid #fff; padding:2px 6px;"><span class="b-var">대답</span> - <span class="b-arg">100</span></span> × <span class="b-arg">0.9</span></span> (으)로 정하기</div>
-            <div class="eblock b-data step-block step-hidden"><span class="b-var">칼로리 ▼</span> 을(를) <span class="eblock b-calc" style="box-shadow:none; padding:3px 8px;"><span class="b-var">표준 체중 ▼ 값</span> × <span class="b-arg">30</span></span> (으)로 정하기</div>
-            <div class="eblock b-looks step-block step-hidden"><span class="eblock b-calc" style="box-shadow:none; padding:3px 8px;"><span class="b-var">칼로리 ▼ 값</span> 과(와) <span class="b-arg">kcal입니다.</span> 을(를) 합친 값</span> 을(를) <span class="b-arg">4</span> 초 동안 <span class="b-arg" style="background:#a8283b; color:#fff; border-color:#881337;">말하기 ▼</span></div>
+            <div class="eblock b-data step-block step-hidden"><span class="b-var">표준 체중 ▼</span> 을(를) <span class="eblock b-calc" style="box-shadow:none; padding:3px 10px;"><span class="eblock b-calc" style="box-shadow:none; border:1px solid #fff; padding:2px 8px;"><span class="b-var">대답</span> - <span class="b-arg">100</span></span> × <span class="b-arg">0.9</span></span> (으)로 정하기</div>
+            <div class="eblock b-data step-block step-hidden"><span class="b-var">칼로리 ▼</span> 을(를) <span class="eblock b-calc" style="box-shadow:none; padding:3px 10px;"><span class="b-var">표준 체중 ▼ 값</span> × <span class="b-arg">30</span></span> (으)로 정하기</div>
+            <div class="eblock b-looks step-block step-hidden"><span class="eblock b-calc" style="box-shadow:none; padding:3px 10px;"><span class="b-var">칼로리 ▼ 값</span> 과(와) <span class="b-arg">kcal입니다.</span> 을(를) 합친 값</span> 을(를) <span class="b-arg">4</span> 초 동안 <span class="b-arg" style="background:#a8283b; color:#fff; border-color:#881337;">말하기 ▼</span></div>
           </div>
         </div>
       </section>
@@ -256,7 +278,7 @@
       <div class="progress-wrap"><div id="progressFill" class="progress-fill"></div></div>
       <div class="nav-controls">
         <button id="prevBtn" class="nav-btn">◀ 이전</button>
-        <span id="slideCounter" class="slide-counter">1 / 7</span>
+        <span id="slideCounter" class="slide-counter">1 / 8</span>
         <button id="nextBtn" class="nav-btn">다음 ▶</button>
       </div>
     </footer>
