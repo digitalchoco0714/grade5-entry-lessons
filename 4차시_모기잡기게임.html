@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4차시 | 변수가 뭐야? 나만의 클릭 게임 만들기</title>
+  <link rel="stylesheet" href="shared.css?v=2" />
+  <style>
+    .b-sound { background: #52b738; }
+    .b-new {
+      outline: 3px solid #ef4444;
+      outline-offset: 2px;
+      position: relative;
+    }
+    .canva-shot {
+      width: 100%;
+      max-height: 410px;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+    .bottom-note {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px 20px;
+      font-size: 18px;
+      font-weight: 800;
+      text-align: center;
+      color: #1e293b;
+    }
+    .bottom-note.green { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+    .bottom-note.purple { background: #f5f3ff; border-color: #ddd6fe; color: #6d28d9; }
+    .bottom-note.red { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
+    .bottom-note.blue { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+
+    /* 모기 잡기 미니게임 스테이지 */
+    .game-stage {
+      position: relative;
+      height: 290px;
+      border-radius: 18px;
+      border: 2.5px solid #94a3b8;
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 58%, #fef3c7 58%, #fde68a 100%);
+      overflow: hidden;
+      user-select: none;
+      cursor: crosshair;
+    }
+    .game-room-bed {
+      position: absolute;
+      bottom: 18px;
+      left: 24px;
+      width: 120px;
+      height: 54px;
+      background: #93c5fd;
+      border: 2px solid #3b82f6;
+      border-radius: 12px 12px 6px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #1e3a8a;
+      opacity: 0.7;
+    }
+    .game-timer-badge {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #ba47c7;
+      border-radius: 10px;
+      padding: 5px 14px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #6b21a8;
+      z-index: 5;
+    }
+    .game-score-badge {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #94a3b8;
+      border-radius: 10px;
+      padding: 5px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #334155;
+      z-index: 5;
+    }
+    .game-player {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 46px;
+      line-height: 1;
+      z-index: 3;
+    }
+    .game-speech {
+      position: absolute;
+      bottom: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ffffff;
+      border: 2px solid #1e293b;
+      border-radius: 12px;
+      padding: 6px 14px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      white-space: nowrap;
+      display: none;
+      z-index: 6;
+      box-shadow: var(--shadow-sm);
+    }
+    .game-mosquito {
+      position: absolute;
+      font-size: 38px;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform 0.1s;
+      z-index: 4;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .game-mosquito:hover { transform: scale(1.18); }
+    .game-toast {
+      position: absolute;
+      top: 52px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+      z-index: 7;
+    }
+    .game-toast.show { opacity: 1; }
+
+    /* 엔트리 UI 목업 */
+    .entry-ui-box {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .entry-ui-tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #64748b;
+    }
+    .entry-ui-tab.active {
+      color: #2563eb;
+      background: #dbeafe;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+    .entry-var-btn {
+      background: #3b82f6;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 16px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      margin-right: 6px;
+      flex-shrink: 0;
+    }
+    .red-outline {
+      border: 2.5px solid #ef4444 !important;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+    }
+    .var-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .eye-toggle {
+      border: 1.5px solid #cbd5e1;
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .eye-toggle.on {
+      background: #dbeafe;
+      border-color: #3b82f6;
+      color: #1d4ed8;
+    }
+
+    /* 순서 카드 & 순서도 */
+    .order-item {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .order-item.clickable {
+      cursor: pointer;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .order-item.clickable:hover {
+      background: #fffbeb;
+      border-color: #f59e0b;
+    }
+    .order-item.clickable.revealed {
+      background: #ecfdf5;
+      border-color: #10b981;
+    }
+    .q-answer {
+      display: none;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #065f46;
+      background: #d1fae5;
+      padding: 6px 12px;
+      border-radius: 8px;
+      width: 100%;
+    }
+    .order-item.clickable.revealed .q-answer {
+      display: block;
+    }
+    .flow-box {
+      background: #ffffff;
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 17px;
+      font-weight: 800;
+      text-align: center;
+      color: #1e3a8a;
+    }
+    .flow-diamond {
+      background: #fef3c7;
+      border: 2.5px solid #f59e0b;
+      border-radius: 14px;
+      padding: 12px 22px;
+      font-size: 18px;
+      font-weight: 900;
+      text-align: center;
+      color: #92400e;
+    }
+    .arrow-down {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 900;
+      color: #64748b;
+      line-height: 1;
+    }
+
+    /* 변수 상자 비유 */
+    .var-box-visual {
+      background: #fef3c7;
+      border: 3px solid #d97706;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+    }
+    .var-chips {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .var-chip {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 900;
+      box-shadow: var(--shadow-sm);
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <header class="top-bar">
+      <div class="top-left">
+        <a class="home-btn" href="index.html">🏠 목록</a>
+        <div class="top-tabs">
+          <a class="top-tab" href="1차시_나무키우기.html">1차시</a>
+          <a class="top-tab" href="2차시_만나이계산기.html">2차시</a>
+          <a class="top-tab" href="3차시_실생활문제해결.html">3차시</a>
+          <a class="top-tab active" href="4차시_모기잡기게임.html">4차시</a>
+          <a class="top-tab" href="과제_거스름돈계산기.html">💰 과제</a>
+        </div>
+        <span class="lesson-title-top">변수가 뭐야? 나만의 클릭 게임 만들기</span>
+      </div>
+      <div class="top-right">
+        <button id="tipToggleBtn" class="icon-btn" title="단축키: T">👩‍🏫 교사용 팁</button>
+        <button id="fullscreenBtn" class="icon-btn" title="단축키: F">⛶ 전체화면</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <!-- 슬라이드 1: 표지 -->
+      <section class="slide cover-slide"
+        data-tip="• 오늘 수업은 엔트리로 '모기 잡기 클릭 게임'을 만들며 변수의 개념과 활용을 익히는 차시입니다.">
+        <div class="cover-emoji">🦟 🎯 ⏱️</div>
+        <div class="cover-unit">5학년 실과 · 엔트리 프로그래밍 (8차시)</div>
+        <h1 class="cover-title">변수가 뭐야?<br>나만의 클릭 게임 만들기</h1>
+        <p class="cover-sub">변하는 값(점수·남은 시간)을 변수에 담아 모기 잡기 게임을 완성해 봅시다.</p>
+        <div class="goal-box">
+          🎯 학습 목표: 변수의 뜻을 알고, 점수와 남은 시간이 바뀌는 클릭 게임을 만들 수 있다.
+        </div>
+      </section>
+
+      <!-- 슬라이드 2: 먼저 게임을 해 봐요 (미니 시뮬레이터) -->
+      <section class="slide"
+        data-tip="• 학생들이 직접 '시작하기' 버튼을 눌러 모기를 잡아 보면서 ① 움직임, ② 점수·시간 변화, ③ 0초 종료 동작을 관찰하도록 안내하세요.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">도입 · 게임 체험</span>
+            <h2 class="slide-title">🎮 먼저 게임을 해 봐요</h2>
+          </div>
+          <span class="page-ref">관찰 활동</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div>
+              <div id="entryPreviewWrap" style="border-radius:18px; border:2.5px solid #94a3b8; overflow:hidden; background:#fff; box-shadow:var(--shadow-sm);">
+                <img src="assets/mosquito_game.jpg" alt="엔트리 모기 잡기 게임 실행 화면" style="width:100%; height:290px; object-fit:cover; display:block;" />
+              </div>
+              <div class="game-stage" id="simStage" style="display:none;">
+                <div class="game-score-badge">점수: <span id="simScore">0</span> (숨김)</div>
+                <div class="game-timer-badge">남은 시간 <span id="simTime">10</span></div>
+                <div class="game-toast" id="simToast">+10점! +3초!</div>
+                <div class="game-room-bed">방(3) 배경</div>
+                <button class="game-mosquito" id="simMosquito" type="button" title="모기를 클릭하세요!">🦟</button>
+                <div class="game-speech" id="simSpeech">내 점수: 0</div>
+                <div class="game-player" id="simPlayer">🤖</div>
+              </div>
+              <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+                <a class="action-btn" href="https://playentry.org/ws/6b291bfc92fb17575b65ce49?type=normal&mode=block&lang=ko#" target="_blank" rel="noopener" style="text-decoration:none;">🌐 엔트리에서 실행하기</a>
+                <button class="action-btn success" id="simToggleBtn" type="button">🎮 슬라이드에서 직접 해보기</button>
+                <button class="action-btn secondary" id="simStopBtn" type="button" style="display:none;">🖼️ 실행 화면 보기</button>
+              </div>
+            </div>
+            <div class="card blue" style="justify-content:center; gap:12px;">
+              <div class="card-title">👀 게임을 하며 살펴봐요 <span style="font-size:13px; color:#64748b; font-weight:700;">(눌러서 확인)</span></div>
+              <p style="font-weight:700;">시작 버튼을 누르고 모기를 잡아 보세요.</p>
+              <div class="order-item clickable">
+                <span>① 모기는 어떻게 움직이나요?</span>
+                <div class="q-answer">👉 클릭하면 사라졌다가 2초 뒤 무작위 위치에 다시 나타나요!</div>
+              </div>
+              <div class="order-item clickable">
+                <span>② 모기를 잡으면 점수와 남은 시간이 어떻게 바뀌나요?</span>
+                <div class="q-answer">👉 점수는 10점 늘어나고, 남은 시간은 3초 늘어나요!</div>
+              </div>
+              <div class="order-item clickable" style="background:#f1f5f9; border-color:#94a3b8;">
+                <span>③ 남은 시간이 0초가 되면 어떤 일이 일어나나요?</span>
+                <div class="q-answer">👉 엔트리봇이 정면을 바라보고 최종 점수(“내 점수: OO”)를 말하며 게임이 끝나요!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 3: 내가 컴퓨터라면? -->
+      <section class="slide"
+        data-tip="• 컴퓨터가 값을 기억하고 더하는 과정을 암산으로 먼저 체험해 봅니다. 빈칸을 클릭해 정답과 계산 과정을 확인하세요.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">원리 이해</span>
+            <h2 class="slide-title">💻 내가 컴퓨터라면?</h2>
+          </div>
+          <span class="page-ref">값 변화 추적</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card blue" style="justify-content:center; gap:14px;">
+              <div class="card-title">📋 게임 규칙</div>
+              <ul>
+                <li>시작할 때는 <strong>0점</strong>, 남은 시간은 <strong>10초</strong>예요.</li>
+                <li>모기를 잡으면 <strong>10점</strong>을 얻어요.</li>
+                <li>시간이 <strong>3초</strong> 늘어나요.</li>
+              </ul>
+            </div>
+            <div class="card amber" style="justify-content:center; gap:16px; text-align:center;">
+              <div class="card-title" style="justify-content:center;">❓ 문제</div>
+              <p style="font-size:22px; font-weight:800;">시작하자마자 모기를 잡았어요.<br>잡은 직후에는 몇 점, 몇 초일까요?</p>
+              <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+                <span class="blank-box" data-answer="0 + 10 → 10점" style="font-size:19px;">몇 점?</span>
+                <span class="blank-box" data-answer="10 + 3 → 13초" style="font-size:19px;">몇 초?</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 4: 변수가 뭐야? (개념 + 우리 게임 변수 2개) -->
+      <section class="slide"
+        data-tip="• 변수의 뜻을 확인한 뒤, 우리 모기 잡기 게임에서 변수로 만들어야 할 2가지를 클릭해 확인하세요.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">핵심 개념</span>
+            <h2 class="slide-title">📦 변수가 뭐야?</h2>
+          </div>
+          <span class="page-ref">변수의 뜻 &amp; 찾기</span>
+        </div>
+        <div class="slide-body">
+          <div class="card purple" style="text-align:center; align-items:center; padding:22px;">
+            <div style="font-size:26px; font-weight:900; color:#5b21b6; line-height:1.5;">
+              “<span style="background:#ede9fe; padding:2px 12px; border-radius:8px;">변수</span>는 바뀌는 값을 기억하는<br>이름이 있는 저장 공간이에요.”
+            </div>
+          </div>
+          <div class="card blue" style="align-items:center; text-align:center; gap:14px;">
+            <div class="card-title" style="justify-content:center;">🤔 우리 게임에서 변수로 만들어야 할 2가지는?</div>
+            <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
+              <span class="blank-box slide4-var-blank" data-answer="① 점수 (0 → 10 → 20…)" style="font-size:19px; min-width:210px;">변수 1 확인</span>
+              <span class="blank-box slide4-var-blank" data-answer="② 남은 시간 (10 → 13 → 12…)" style="font-size:19px; min-width:230px;">변수 2 확인</span>
+            </div>
+            <p id="slide4Summary" style="font-size:18px; color:#1d4ed8; font-weight:800; opacity:0; transition:opacity 0.25s ease;">👉 <strong>점수</strong>와 <strong>남은 시간</strong>을 각각 변수에 담아요!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 6: 오늘의 미션 -->
+      <section class="slide"
+        data-tip="• 오늘 완성할 모기 잡기 게임의 3가지 핵심 미션을 함께 읽어 보며 전체 흐름을 잡습니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">학습 안내</span>
+            <h2 class="slide-title">🚩 오늘의 미션</h2>
+          </div>
+          <span class="page-ref">모기 잡기 게임</span>
+        </div>
+        <div class="slide-body">
+          <p style="font-size:22px; font-weight:800; text-align:center; color:#1e40af;">모기 잡기 게임을 완성해요!</p>
+          <div class="grid-3">
+            <div class="card blue" style="text-align:center; justify-content:center;">
+              <div style="font-size:38px;">🦟➕</div>
+              <div class="card-title" style="justify-content:center;">미션 ①</div>
+              <p>모기를 잡으면<br><strong>점수와 시간</strong>을 늘려요.</p>
+            </div>
+            <div class="card amber" style="text-align:center; justify-content:center;">
+              <div style="font-size:38px;">⏱️➖</div>
+              <div class="card-title" style="justify-content:center;">미션 ②</div>
+              <p><strong>1초마다</strong><br>남은 시간을 줄여요.</p>
+            </div>
+            <div class="card green" style="text-align:center; justify-content:center;">
+              <div style="font-size:38px;">🏆💬</div>
+              <div class="card-title" style="justify-content:center;">미션 ③</div>
+              <p><strong>0초가 되면</strong><br>최종 점수를 알려 줘요.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 7: ‘남은 시간’을 찾아보세요 (변수 만들기 1) -->
+      <section class="slide"
+        data-tip="• 속성 탭 → 변수 → 변수 추가하기 순서를 화면에서 함께 찾아보고 '남은 시간' 변수를 만듭니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">실습 1 · 변수 만들기</span>
+            <h2 class="slide-title">⏱️ ‘남은 시간’을 찾아보세요</h2>
+          </div>
+          <span class="page-ref">속성 → 변수</span>
+        </div>
+        <div class="slide-body">
+          <img class="canva-shot" src="assets/canva/slide_7.png" alt="남은 시간 변수 만들기" />
+          <div class="bottom-note blue">변수 만드는 방법은 이제 쉽죠? 변수명을 넣고 엔터, 변수 추가 클릭!!</div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 8: ‘점수’ 변수를 만들어요 (변수 만들기 2) -->
+      <section class="slide"
+        data-tip="• 같은 방법으로 '점수' 변수도 추가합니다. 기본 값은 0으로 유지합니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">실습 1 · 변수 만들기</span>
+            <h2 class="slide-title">🎯 ‘점수’ 변수를 만들어요</h2>
+          </div>
+          <span class="page-ref">속성 → 변수</span>
+        </div>
+        <div class="slide-body">
+          <img class="canva-shot" src="assets/canva/slide_8.png" alt="점수 변수 만들기" />
+          <div class="bottom-note purple">‘변수 추가하기’를 누르고 이름을 ‘점수’로 정해요.</div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 9: 게임 중에는 시간만 보여요 -->
+      <section class="slide"
+        data-tip="• 눈 아이콘을 클릭하면 무대 화면에서 변수를 보이거나 숨길 수 있습니다. 직접 눈 버튼을 눌러 보며 체험해 보세요.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">실습 1 · 변수 화면 설정</span>
+            <h2 class="slide-title">👁️ 게임 중에는 시간만 보여요</h2>
+          </div>
+          <span class="page-ref">변수 보이기/숨기기</span>
+        </div>
+        <div class="slide-body">
+          <img class="canva-shot" src="assets/canva/slide_9.png" alt="점수 숨기고 남은 시간 보이기" />
+          <div class="bottom-note">‘점수’는 숨기고 ‘남은 시간’은 잘 보이는 곳에 놓아요.</div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 10: 순서를 맞혀 봐요 -->
+      <section class="slide"
+        data-tip="• 왜 '점수/시간 더하기'와 '숨기기'가 '2초 기다리기'보다 먼저 나와야 하는지 짝과 이야기해 보게 하세요.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">실습 2 · 모기 알고리즘</span>
+            <h2 class="slide-title">🧩 순서를 맞혀 봐요</h2>
+          </div>
+          <span class="page-ref">생각 열기</span>
+        </div>
+        <div class="slide-body">
+          <p style="font-size:20px; font-weight:800;">모기를 클릭했어요. 어떤 순서로 실행할까요?</p>
+          <div class="grid-2">
+            <div class="order-item">① 다른 곳에서 다시 나타나기 (랜덤)</div>
+            <div class="order-item">② 점수 10점과 시간 3초 더하기</div>
+            <div class="order-item">③ 2초 기다리기</div>
+            <div class="order-item">④ 모기 숨기고 박수 소리 내기</div>
+          </div>
+          <div class="card amber" style="flex-direction:row; align-items:center; justify-content:space-between; padding:16px 24px;">
+            <span style="font-size:19px; font-weight:800; color:#92400e;">💬 짝에게 순서를 말하고 이유를 설명해 보세요!</span>
+            <span class="blank-box" data-answer="② → ④ → ③ → ①" style="font-size:20px; min-width:210px;">정답 순서 확인</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 11: 모기를 클릭하면 무엇부터 할까요? -->
+      <section class="slide"
+        data-tip="• [묶음] 모기 오브젝트를 선택했는지 꼭 확인한 뒤, '오브젝트를 클릭했을 때' 블록을 가져옵니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">실습 2 · [묶음] 모기 코딩 (1/4)</span>
+            <h2 class="slide-title">🦟 모기를 클릭하면 무엇부터 할까요?</h2>
+          </div>
+          <span class="page-ref">시작 블록</span>
+        </div>
+        <div class="slide-body">
+          <img class="canva-shot" src="assets/canva/slide_11.png" alt="모기 오브젝트 클릭했을 때" />
+          <div class="bottom-note green">② → ④ → ③ → ① 순서로 만들어요.</div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 12: 점수와 시간을 함께 늘려요 -->
+      <section class="slide"
+        data-tip="• 자료 카테고리의 '~에 ~만큼 더하기' 블록을 두 개 연결하고, 변수 이름과 숫자(10, 3)를 바꿉니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">실습 2 · [묶음] 모기 코딩 (2/4)</span>
+            <h2 class="slide-title">➕ 점수와 시간을 함께 늘려요</h2>
+          </div>
+          <span class="page-ref">자료 블록</span>
+        </div>
+        <div class="slide-body">
+          <img class="canva-shot" src="assets/canva/slide_12.png" alt="점수와 남은 시간 더하기" />
+          <div class="bottom-note purple">‘점수’에 10을 더하고 ‘남은 시간’에 3을 더해요.</div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 13: 같은 모기를 또 잡지 않으려면? -->
+      <section class="slide"
+        data-tip="• 모기를 바로 숨기지 않으면 2초 동안 같은 모기를 여러 번 클릭할 수 있습니다. • 엔트리 무대는 가로(-240~240), 세로(-135~135)이므로 화면 끝으로 모기가 잘리지 않게 -180~180, -120~120으로 여유를 줍니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">실습 2 · [묶음] 모기 코딩 (3/4)</span>
+            <h2 class="slide-title">🫥 같은 모기를 또 잡지 않으려면?</h2>
+          </div>
+          <span class="page-ref">생김새·소리·흐름·움직임</span>
+        </div>
+        <div class="slide-body" style="gap:10px;">
+          <img class="canva-shot" style="max-height:320px;" src="assets/canva/slide_13.png" alt="모기 숨기고 박수 소리, 2초 기다리기, 무작위 이동" />
+          <div class="card amber" style="padding:10px 18px; gap:4px;">
+            <div style="font-size:16px; font-weight:900; color:#92400e;">📍 왜 x는 -180~180, y는 -120~120 일까요?</div>
+            <p style="font-size:15px; line-height:1.45;">엔트리 화면 크기는 <strong>가로 -240~240, 세로 -135~135</strong>예요. 모기가 화면 밖으로 잘리지 않고 <strong>안쪽에서 잘 보이도록</strong> 여유를 둔 범위랍니다!</p>
+          </div>
+          <div class="bottom-note">숨기기 → 박수 소리 → 2초 기다리기 → 무작위 위치로 이동</div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 14: 다른 곳에서 다시 나타나요 -->
+      <section class="slide"
+        data-tip="• 무작위 위치로 이동한 뒤에는 다시 '모양 보이기'와 '모기 소리'를 재생해 다음 모기를 잡을 수 있게 합니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">실습 2 · [묶음] 모기 코딩 (4/4)</span>
+            <h2 class="slide-title">✨ 다른 곳에서 다시 나타나요</h2>
+          </div>
+          <span class="page-ref">[묶음] 모기 완성</span>
+        </div>
+        <div class="slide-body">
+          <img class="canva-shot" src="assets/canva/slide_14.png" alt="모양 보이기 및 모기 소리 재생" />
+          <div class="bottom-note red">모양을 보이고 모기 소리를 재생해요. ([묶음] 모기 완성!)</div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 15: 시간은 어떻게 줄어들까요? -->
+      <section class="slide"
+        data-tip="• 이제 남은 시간을 줄이고 점수를 발표하는 [묶음] 점프 뒷모습 오브젝트의 알고리즘을 순서도로 확인합니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">실습 3 · 시간 &amp; 종료 알고리즘</span>
+            <h2 class="slide-title">⏳ 시간은 어떻게 줄어들까요?</h2>
+          </div>
+          <span class="page-ref">순서도 이해</span>
+        </div>
+        <div class="slide-body" style="gap:12px;">
+          <div class="flow-box">▶ 시작 → 점수 0점, 남은 시간 10초 정하기</div>
+          <div class="arrow-down">↓</div>
+          <div class="flow-diamond">◇ 남은 시간이 0초인가요?</div>
+          <div class="grid-2">
+            <div class="card green" style="text-align:center;">
+              <div class="card-title" style="justify-content:center;">예 (0초가 되었어요!)</div>
+              <p>정면을 바라보고<br><strong>내 점수를 말하고</strong> 게임을 끝내요.</p>
+            </div>
+            <div class="card amber" style="text-align:center;">
+              <div class="card-title" style="justify-content:center;">아니요 (시간이 남았어요!)</div>
+              <p><strong>1초 기다려요</strong> → <strong>남은 시간을 1초 줄여요</strong><br>→ 다시 ◇로 돌아가요.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 16: 새 게임은 몇 점부터 시작할까요? -->
+      <section class="slide"
+        data-tip="• 이번에는 [묶음] 점프 뒷모습 오브젝트를 선택합니다. 게임 시작 시 변수 초기화(점수=0, 남은 시간=10)를 꼭 해야 합니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">실습 3 · [묶음] 점프 뒷모습 (1/4)</span>
+            <h2 class="slide-title">🔄 새 게임은 몇 점부터 시작할까요?</h2>
+          </div>
+          <span class="page-ref">초기화 &amp; 반복</span>
+        </div>
+        <div class="slide-body">
+          <img class="canva-shot" src="assets/canva/slide_16.png" alt="점수 0, 남은 시간 10 정하기" />
+          <div class="bottom-note blue">시작 버튼을 누르면 점수는 0, 남은 시간은 10으로 정해요.</div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 17: 언제까지 반복할까요? -->
+      <section class="slide"
+        data-tip="• 판단 블록의 '=' 안에 자료 카테고리의 '남은 시간 값' 블록과 숫자 0을 넣어 조건을 완성합니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">실습 3 · [묶음] 점프 뒷모습 (2/4)</span>
+            <h2 class="slide-title">🔁 언제까지 반복할까요?</h2>
+          </div>
+          <span class="page-ref">반복 조건 넣기</span>
+        </div>
+        <div class="slide-body">
+          <img class="canva-shot" src="assets/canva/slide_17.png" alt="남은 시간 = 0 이 될 때까지 반복하기" />
+          <div class="bottom-note">‘남은 시간 = 0’이 될 때까지 반복하도록 조건을 넣어요.</div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 18: 1초마다 시간을 줄여요 -->
+      <section class="slide"
+        data-tip="• 반복 블록 안에 '1초 기다리기'와 '남은 시간에 -1만큼 더하기'를 넣고, 반복 바깥에 정면 모양과 말하기 블록을 붙입니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">실습 3 · [묶음] 점프 뒷모습 (3/4)</span>
+            <h2 class="slide-title">⏱️ 1초마다 시간을 줄여요</h2>
+          </div>
+          <span class="page-ref">시간 감소 &amp; 모양 바꾸기</span>
+        </div>
+        <div class="slide-body">
+          <img class="canva-shot" src="assets/canva/slide_18_loop.png" alt="1초 기다리기, 남은 시간에 -1 더하기" />
+          <div class="bottom-note red">반복 안에 1초 기다리기 → 남은 시간에 -1 더하기!</div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 19: 0초가 되면 점수를 발표해요 -->
+      <section class="slide"
+        data-tip="• 계산 카테고리의 '+' 블록 대신 '안녕과 엔트리 합치기' 블록을 써서 '내 점수: '와 '점수 값'을 합쳐도 똑같이 동작합니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">실습 3 · [묶음] 점프 뒷모습 (4/4)</span>
+            <h2 class="slide-title">📢 0초가 되면 점수를 발표해요</h2>
+          </div>
+          <span class="page-ref">[묶음] 점프 뒷모습 완성</span>
+        </div>
+        <div class="slide-body" style="gap:10px;">
+          <img class="canva-shot" style="max-height:320px;" src="assets/canva/slide_19.png" alt="내 점수와 점수 값 말하기" />
+          <div class="card blue" style="padding:10px 18px; gap:4px;">
+            <div style="font-size:16px; font-weight:900; color:#1d4ed8;">💡 팁: `+` 대신 `합치기` 블록을 써도 똑같아요!</div>
+            <p style="font-size:15px; line-height:1.45;">우리가 1~3차시에서 배운 <strong>[내 점수: ] 와(과) [점수 값] 합치기</strong> 블록을 사용해도 똑같이 <strong>“내 점수: 30”</strong>이라고 말해요.</p>
+          </div>
+          <div class="bottom-note">반복이 끝나면 정면으로 바꾸고 ‘내 점수’와 점수 값을 말해요.</div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 20: 게임을 확인해요 -->
+      <section class="slide"
+        data-tip="• 시작하기 버튼을 눌러 실제로 테스트해 보고, 버그가 없는지 확인하도록 지도합니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">테스트 및 확인</span>
+            <h2 class="slide-title">🧪 게임을 확인해요</h2>
+          </div>
+          <span class="page-ref">실행 점검</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card blue" style="text-align:center; gap:10px; padding:14px;">
+              <div class="card-title" style="justify-content:center; font-size:20px;">1단계: ▶ 시작하기 클릭! (남은 시간 10)</div>
+              <img src="assets/mosquito_game.jpg" alt="게임 시작 직후 남은 시간 10" style="width:100%; height:260px; object-fit:cover; border-radius:12px; border:2px solid #93c5fd;" />
+            </div>
+            <div class="card green" style="text-align:center; gap:10px; padding:14px;">
+              <div class="card-title" style="justify-content:center; font-size:20px;">2단계: 0초가 되면 점수 발표!</div>
+              <img src="assets/canva/slide_20_end.png" alt="게임 종료 후 내 점수 30 말하기" style="width:100%; height:260px; object-fit:contain; border-radius:12px; border:2px solid #6ee7b7; background:#fff;" />
+            </div>
+          </div>
+          <div class="bottom-note blue">체크포인트: 시작 시 남은 시간이 10이고, 모기를 잡으면 10점과 3초가 더해지나요?</div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 21: 숫자 하나를 바꿔 볼까요? -->
+      <section class="slide"
+        data-tip="• 숫자 하나만 바꾸어도 게임의 난이도와 규칙이 달라짐을 체험하고, 작품을 저장하도록 안내합니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">심화 · 나만의 게임 변형</span>
+            <h2 class="slide-title">✨ 숫자 하나를 바꿔 볼까요?</h2>
+          </div>
+          <span class="page-ref">도전 활동</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card rose" style="justify-content:space-between;">
+              <div>
+                <div class="card-title" style="color:#be123c;">🔥 도전 1</div>
+                <p style="margin-top:8px;">• 시작 시간을 <strong>20초</strong>로 바꿔요.</p>
+              </div>
+              <span class="blank-box" data-answer="남은 시간을 20으로 정하기" style="font-size:15px;">어디를 바꿀까?</span>
+            </div>
+            <div class="card green" style="justify-content:space-between;">
+              <div>
+                <div class="card-title" style="color:#047857;">💎 도전 2</div>
+                <p style="margin-top:8px;">• 모기 한 마리에 <strong>100점</strong>을 받게 바꿔요.</p>
+              </div>
+              <span class="blank-box" data-answer="점수에 100만큼 더하기" style="font-size:15px;">어디를 바꿀까?</span>
+            </div>
+            <div class="card amber" style="justify-content:space-between;">
+              <div>
+                <div class="card-title" style="color:#b45309;">⚡ 도전 3</div>
+                <p style="margin-top:8px;">• 모기가 <strong>더 빠르게 움직이게</strong> 바꿔요.</p>
+              </div>
+              <span class="blank-box" data-answer="2초 기다리기를 0.5초(또는 1초)로 줄이기" style="font-size:15px;">어디를 바꿀까?</span>
+            </div>
+          </div>
+          <div class="bottom-note">바꾼 숫자와 달라진 점을 말하고 작품을 저장해요!</div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 22: 오늘의 한마디 -->
+      <section class="slide"
+        data-tip="• 수업을 마무리하며 변수가 왜 필요한지 짝에게 설명하고 엔트리 로그아웃을 확인하세요.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">정리 및 성찰</span>
+            <h2 class="slide-title">💬 오늘의 한마디</h2>
+          </div>
+          <span class="page-ref">수업 마무리</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="var-box-visual" style="display:flex; flex-direction:column; justify-content:center;">
+              <div style="font-size:22px; font-weight:900; color:#92400e;">📦 변수 = 값이 드나드는 상자</div>
+              <div class="var-chips">
+                <div class="var-chip" style="background:#ef4444;">X</div>
+                <div class="var-chip" style="background:#3b82f6;">Y</div>
+                <div class="var-chip" style="background:#10b981;">Z</div>
+              </div>
+              <p style="margin-top:14px; font-size:16px; font-weight:700; color:#78350f;">필요한 값을 넣고, 꺼내고, 바꿀 수 있어요!</p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:16px; justify-content:center;">
+              <div class="card amber" style="text-align:center;">
+                <p style="font-size:21px; font-weight:800;">1. 점수와 남은 시간을<br>왜 변수에 담았나요?</p>
+              </div>
+              <div class="card blue" style="text-align:center;">
+                <p style="font-size:21px; font-weight:800;">2. 짝에게 설명하고<br>로그아웃해요! 👋</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 교사용 팁 드로어 -->
+    <aside id="teacherTipDrawer" class="teacher-tip-drawer" aria-live="polite">
+      <div class="teacher-tip-header">
+        <span>👩‍🏫 교사용 지도 팁</span>
+        <button id="tipCloseBtn" class="icon-btn" style="padding: 2px 8px;">✕</button>
+      </div>
+      <div id="teacherTipContent" class="teacher-tip-content"></div>
+    </aside>
+
+    <!-- 하단 내비게이션 -->
+    <footer class="bottom-bar">
+      <div class="shortcut-hint">단축키: ← / → / Space (이동) · T (교사용 팁) · F (전체화면)</div>
+      <div class="progress-wrap"><div id="progressFill" class="progress-fill"></div></div>
+      <div class="nav-controls">
+        <button id="prevBtn" class="nav-btn">◀ 이전</button>
+        <span id="slideCounter" class="slide-counter">1 / 21</span>
+        <button id="nextBtn" class="nav-btn">다음 ▶</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="shared.js?v=2"></script>
+  <script>
+    (function () {
+      // 슬라이드 2: 엔트리 실행 화면 ↔ 모기 잡기 미니게임 전환
+      const entryPreviewWrap = document.getElementById('entryPreviewWrap');
+      const stage = document.getElementById('simStage');
+      const mosquito = document.getElementById('simMosquito');
+      const scoreEl = document.getElementById('simScore');
+      const timeEl = document.getElementById('simTime');
+      const toast = document.getElementById('simToast');
+      const speech = document.getElementById('simSpeech');
+      const player = document.getElementById('simPlayer');
+      const toggleBtn = document.getElementById('simToggleBtn');
+      const stopBtn = document.getElementById('simStopBtn');
+
+      let score = 0;
+      let timeLeft = 10;
+      let timerId = null;
+      let respawnId = null;
+      let running = false;
+
+      function moveMosquitoRandom() {
+        if (!stage || !mosquito) return;
+        const maxX = Math.max(40, stage.clientWidth - 70);
+        const maxY = Math.max(50, stage.clientHeight - 110);
+        const x = 20 + Math.floor(Math.random() * maxX);
+        const y = 45 + Math.floor(Math.random() * maxY);
+        mosquito.style.left = x + 'px';
+        mosquito.style.top = y + 'px';
+      }
+
+      function stopGame(showResult) {
+        running = false;
+        clearInterval(timerId);
+        clearTimeout(respawnId);
+        timerId = null;
+        respawnId = null;
+        if (showResult && speech && player) {
+          player.textContent = '😄';
+          speech.textContent = '내 점수: ' + score;
+          speech.style.display = 'block';
+          mosquito.style.display = 'none';
+        }
+      }
+
+      function startGame() {
+        stopGame(false);
+        running = true;
+        score = 0;
+        timeLeft = 10;
+        scoreEl.textContent = score;
+        timeEl.textContent = timeLeft;
+        speech.style.display = 'none';
+        player.textContent = '🤖';
+        mosquito.style.display = 'block';
+        moveMosquitoRandom();
+
+        timerId = setInterval(() => {
+          timeLeft -= 1;
+          timeEl.textContent = Math.max(0, timeLeft);
+          if (timeLeft <= 0) {
+            stopGame(true);
+          }
+        }, 1000);
+      }
+
+      if (mosquito) {
+        mosquito.addEventListener('click', () => {
+          if (!running) return;
+          score += 10;
+          timeLeft += 3;
+          scoreEl.textContent = score;
+          timeEl.textContent = timeLeft;
+          mosquito.style.display = 'none';
+          toast.classList.add('show');
+          setTimeout(() => toast.classList.remove('show'), 700);
+          clearTimeout(respawnId);
+          respawnId = setTimeout(() => {
+            if (!running) return;
+            moveMosquitoRandom();
+            mosquito.style.display = 'block';
+          }, 900);
+        });
+      }
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          if (entryPreviewWrap) entryPreviewWrap.style.display = 'none';
+          if (stage) stage.style.display = 'block';
+          if (stopBtn) stopBtn.style.display = 'inline-block';
+          toggleBtn.textContent = '🔄 다시 시작';
+          startGame();
+        });
+      }
+      if (stopBtn) {
+        stopBtn.addEventListener('click', () => {
+          stopGame(false);
+          if (stage) stage.style.display = 'none';
+          if (entryPreviewWrap) entryPreviewWrap.style.display = 'block';
+          stopBtn.style.display = 'none';
+          if (toggleBtn) toggleBtn.textContent = '🎮 슬라이드에서 직접 해보기';
+        });
+      }
+      moveMosquitoRandom();
+
+      // 슬라이드 9: 변수 눈 아이콘 토글 체험
+      const eyeScoreBtn = document.getElementById('eyeScoreBtn');
+      const eyeTimeBtn = document.getElementById('eyeTimeBtn');
+      const previewScoreBadge = document.getElementById('previewScoreBadge');
+      const previewTimeBadge = document.getElementById('previewTimeBadge');
+
+      if (eyeScoreBtn && previewScoreBadge) {
+        eyeScoreBtn.addEventListener('click', () => {
+          const isOn = eyeScoreBtn.classList.toggle('on');
+          eyeScoreBtn.textContent = isOn ? '👁️ 보임 (눈 켜기)' : '🙈 숨김 (눈 끄기)';
+          previewScoreBadge.style.display = isOn ? 'inline-block' : 'none';
+        });
+      }
+      if (eyeTimeBtn && previewTimeBadge) {
+        eyeTimeBtn.addEventListener('click', () => {
+          const isOn = eyeTimeBtn.classList.toggle('on');
+          eyeTimeBtn.textContent = isOn ? '👁️ 보임 (눈 켜기)' : '🙈 숨김 (눈 끄기)';
+          previewTimeBadge.style.display = isOn ? 'inline-block' : 'none';
+        });
+      }
+
+      // 슬라이드 2: 관찰 질문 클릭 시 설명/결과 토글
+      document.querySelectorAll('.order-item.clickable').forEach((item) => {
+        item.addEventListener('click', () => {
+          item.classList.toggle('revealed');
+        });
+      });
+
+      // 슬라이드 4: 변수 2개를 모두 확인했을 때만 요약 문장 표시
+      const slide4Blanks = Array.from(document.querySelectorAll('.slide4-var-blank'));
+      const slide4Summary = document.getElementById('slide4Summary');
+      if (slide4Blanks.length && slide4Summary) {
+        slide4Blanks.forEach((box) => {
+          box.addEventListener('click', () => {
+            setTimeout(() => {
+              const allRevealed = slide4Blanks.every((b) => b.classList.contains('revealed'));
+              slide4Summary.style.opacity = allRevealed ? '1' : '0';
+            }, 0);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
