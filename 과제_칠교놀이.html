@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>과제 2 | 10분 도전! 칠교놀이 조각 완성하기</title>
+  <link rel="stylesheet" href="shared.css?v=2" />
+  <style>
+    .tangram-shot {
+      width: 100%;
+      max-height: 390px;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+    .hint-pill {
+      display: inline-block;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 2px 9px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #475569;
+    }
+    .check-row {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <header class="top-bar">
+      <div class="top-left">
+        <a class="home-btn" href="index.html">🏠 목록</a>
+        <div class="top-tabs">
+          <a class="top-tab" href="1차시_나무키우기.html">1차시</a>
+          <a class="top-tab" href="2차시_만나이계산기.html">2차시</a>
+          <a class="top-tab" href="3차시_실생활문제해결.html">3차시</a>
+          <a class="top-tab" href="4차시_모기잡기게임.html">4차시</a>
+          <a class="top-tab" href="과제_거스름돈계산기.html">💰 과제1</a>
+          <a class="top-tab active task" href="과제_칠교놀이.html">🧩 과제2</a>
+        </div>
+        <span class="lesson-title-top">10분 도전! 칠교놀이 조각7 완성하기</span>
+      </div>
+      <div class="top-right">
+        <button id="tipToggleBtn" class="icon-btn" title="단축키: T">👩‍🏫 교사용 팁</button>
+        <button id="fullscreenBtn" class="icon-btn" title="단축키: F">⛶ 전체화면</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <!-- 슬라이드 1: 표지 -->
+      <section class="slide cover-slide"
+        data-tip="• 10분 내외로 완료하는 미니 과제입니다. '장면 시작'과 '시작 위치 신호'는 이미 완성되어 있으므로, 클릭 드래그와 키보드 조작 빈칸만 채우도록 안내하세요.">
+        <div class="cover-emoji">🧩 🖱️ 🔄</div>
+        <div class="cover-unit">5학년 실과 · 10분 미니 과제</div>
+        <h1 class="cover-title">칠교놀이 조각7<br>빈칸 블록 채우기</h1>
+        <p class="cover-sub">조각을 마우스로 끌어서 옮기고, 키보드로 돌리고 뒤집는 블록을 완성해 봅시다.</p>
+        <div class="goal-box">
+          ⏱️ 제한 시간 10분 · 변수(<code>칠교번호</code>)와 조건·반복 블록으로 칠교 조각을 조종해요!
+        </div>
+      </section>
+
+      <!-- 슬라이드 2: 오늘 채울 빈칸 확인 -->
+      <section class="slide"
+        data-tip="• 왼쪽 위 '장면 시작'과 '시작 위치'는 건드리지 않고, 빈칸이 있는 두 부분(미션① 클릭, 미션② 키보드 3개)만 채우면 됩니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">과제 안내 · 1분</span>
+            <h2 class="slide-title">🔍 오늘 우리가 채울 빈칸은 딱 2곳!</h2>
+          </div>
+          <span class="page-ref">칠교놀이 조각7</span>
+        </div>
+        <div class="slide-body" style="gap:12px;">
+          <div class="grid-2" style="align-items:center;">
+            <img class="tangram-shot" src="assets/tangram_blank.png" alt="칠교놀이 조각7 빈칸 화면" />
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div class="card blue">
+                <div class="card-title" style="font-size:20px;">미션 ① 마우스로 조각 끌기</div>
+                <p style="font-size:17px;"><strong>[오브젝트를 클릭했을 때]</strong> 아래에<br>앞으로 가져오기 + 7번 정하기 + 따라오기</p>
+              </div>
+              <div class="card amber">
+                <div class="card-title" style="font-size:20px;">미션 ② 키보드로 회전·뒤집기</div>
+                <p style="font-size:17px;"><strong>[오른쪽 / 왼쪽 / 스페이스]</strong>의<br><code>만일 [참] (이)라면</code> 조건과 실행 블록 채우기</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 3: 미션 1 (오브젝트를 클릭했을 때) -->
+      <section class="slide"
+        data-tip="• 5학년 학생들에게 생소한 '맨 앞으로 보내기(생김새)'와 '마우스를 클릭했는가? 인 동안 반복하기(드래그)'는 카테고리 힌트를 함께 보며 채우게 하세요.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">미션 ① · 4분</span>
+            <h2 class="slide-title">🖱️ 클릭하면 조각7이 마우스를 따라와요</h2>
+          </div>
+          <span class="page-ref">빈칸 클릭해 확인</span>
+        </div>
+        <div class="slide-body" style="gap:10px;">
+          <div class="block-stack" style="width:100%; gap:6px;">
+            <div class="eblock b-start">🖱️ 오브젝트를 클릭했을 때</div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span class="blank-box" data-answer="맨 앞으로 ▼ 보내기" style="min-width:210px;">① 다른 조각에 가려지지 않게</span>
+              <span class="hint-pill">힌트: 생김새</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span class="blank-box" data-answer="칠교번호 ▼ 을(를) 7 (으)로 정하기" style="min-width:290px;">② 내가 7번 조각임을 기억하기</span>
+              <span class="hint-pill">힌트: 자료 (변수)</span>
+            </div>
+            <div class="eblock b-flow" style="margin-top:4px;">
+              <span class="blank-box" data-answer="마우스를 클릭했는가?" style="min-width:190px; font-size:15px;">③ 조건 (판단)</span> 인 동안 ▼ 반복하기
+            </div>
+            <div class="b-nested">
+              <span class="blank-box" data-answer="마우스 포인터 ▼ 위치로 이동하기" style="min-width:270px;">④ 마우스 따라 움직이기 (움직임)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 4: 미션 2 (키보드로 회전·뒤집기) -->
+      <section class="slide"
+        data-tip="• 왼쪽 회전은 360° - 15° = 345°(또는 -15°)임을 짚어 주세요. '칠교번호 값 = 7' 조건이 있어야 다른 조각을 선택했을 때 7번 조각이 같이 돌아가지 않습니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">미션 ② · 4분</span>
+            <h2 class="slide-title">🔄 7번 조각만 돌리고 뒤집어요</h2>
+          </div>
+          <span class="page-ref">빈칸 클릭해 확인</span>
+        </div>
+        <div class="slide-body" style="gap:10px;">
+          <div class="card purple" style="padding:12px 18px; flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <span style="font-size:18px; font-weight:800; color:#5b21b6;">❓ 세 블록의 <code>참</code> 자리에 공통으로 들어갈 조건은?</span>
+            <span class="blank-box" data-answer="[칠교번호 ▼ 값] = 7" style="min-width:220px; font-size:17px;">공통 조건 확인</span>
+          </div>
+          <div class="check-row">
+            <span>➡️ <strong>오른쪽 화살표</strong> 키를 눌렀을 때 <span class="hint-pill">움직임</span></span>
+            <span class="blank-box" data-answer="방향을 15° 만큼 회전하기" style="min-width:260px;">오른쪽 회전</span>
+          </div>
+          <div class="check-row">
+            <span>⬅️ <strong>왼쪽 화살표</strong> 키를 눌렀을 때 <span class="hint-pill">360° - 15°</span></span>
+            <span class="blank-box" data-answer="방향을 345° 만큼 회전하기 (또는 -15°)" style="min-width:300px;">왼쪽 회전</span>
+          </div>
+          <div class="check-row">
+            <span>␣ <strong>스페이스</strong> 키를 눌렀을 때 <span class="hint-pill">생김새</span></span>
+            <span class="blank-box" data-answer="좌우 모양 뒤집기" style="min-width:260px;">뒤집기</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 5: 최종 정답 & 확인 -->
+      <section class="slide"
+        data-tip="• 완성 블록과 비교하며 실행 테스트(클릭 이동, 회전, 뒤집기, 다른 조각 선택 시 안 움직이는지)를 한 뒤 저장하도록 안내하세요.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">정답 확인 · 1분</span>
+            <h2 class="slide-title">✅ 완성 블록을 비교해 보아요!</h2>
+          </div>
+          <span class="page-ref">실행 점검</span>
+        </div>
+        <div class="slide-body" style="gap:10px;">
+          <img class="tangram-shot" style="max-height:360px;" src="assets/tangram_done.png" alt="칠교놀이 조각7 완성 블록" />
+          <div class="card green" style="padding:10px 18px; text-align:center;">
+            <p style="font-size:16px; font-weight:800; color:#065f46;">
+              체크: ① 클릭하면 마우스를 따라오나요? &nbsp;|&nbsp; ② 화살표·스페이스로 회전/뒤집기가 되나요? &nbsp;|&nbsp; ③ 다른 조각 클릭 후 7번이 안 움직이나요?
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 교사용 팁 드로어 -->
+    <aside id="teacherTipDrawer" class="teacher-tip-drawer" aria-live="polite">
+      <div class="teacher-tip-header">
+        <span>👩‍🏫 교사용 지도 팁</span>
+        <button id="tipCloseBtn" class="icon-btn" style="padding: 2px 8px;">✕</button>
+      </div>
+      <div id="teacherTipContent" class="teacher-tip-content"></div>
+    </aside>
+
+    <!-- 하단 내비게이션 -->
+    <footer class="bottom-bar">
+      <div class="shortcut-hint">단축키: ← / → / Space (이동) · T (교사용 팁) · F (전체화면)</div>
+      <div class="progress-wrap"><div id="progressFill" class="progress-fill"></div></div>
+      <div class="nav-controls">
+        <button id="prevBtn" class="nav-btn">◀ 이전</button>
+        <span id="slideCounter" class="slide-counter">1 / 5</span>
+        <button id="nextBtn" class="nav-btn">다음 ▶</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="shared.js?v=2"></script>
+</body>
+</html>
