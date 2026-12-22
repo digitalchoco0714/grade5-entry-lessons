@@ -33,6 +33,30 @@
     .sim-field input {
       padding: 8px 12px;
       border-radius: 8px;
+    }
+    .algo-step-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 14.5px;
+      line-height: 1.4;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .algo-step-btn:hover {
+      background: #eff6ff;
+      border-color: #60a5fa;
+    }
+    .algo-step-btn.done {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+      font-weight: 700;
+    }
       border: 1.5px solid #94a3b8;
       font-size: 17px;
       font-weight: 700;
@@ -148,20 +172,45 @@
           <span class="page-ref">스스로 생각하기</span>
         </div>
         <div class="slide-body" style="gap:10px;">
-          <div class="card purple" style="padding:10px 18px; flex-direction:row; align-items:center; justify-content:space-between; gap:12px;">
-            <span style="font-weight:800; font-size:17px; color:#5b21b6;">📦 무엇을 변수로 만들어야 할까요? (3개)</span>
-            <span class="blank-box" data-answer="[처음 돈], [물건 값], [거스름돈]" style="font-size:16px; min-width:220px;">확인</span>
+          <div class="card purple" style="padding:8px 16px; flex-direction:row; align-items:center; justify-content:space-between; gap:12px;">
+            <span style="font-weight:800; font-size:16px; color:#5b21b6;">📦 무엇을 변수로 만들어야 할까요? (3개)</span>
+            <span class="blank-box" data-answer="[처음 돈], [물건 값], [거스름돈]" style="font-size:15px; min-width:210px;">확인</span>
           </div>
-          <div style="background:#ffffff; border:2px solid #e2e8f0; border-radius:16px; padding:14px 24px; display:flex; flex-direction:column; gap:6px; font-size:16.5px; line-height:1.5; color:#1e293b;">
-            <div style="font-weight:900; font-size:15px; color:#64748b;">▶ 시작</div>
-            <div><strong>1.</strong> "거스름돈을 알려 줄게." 를 2초 동안 말하기</div>
-            <div><strong>2.</strong> "갖고 있는 돈은?" 묻고 대답 기다리기</div>
-            <div><strong>3.</strong> <strong>[처음 돈]</strong>을 <strong>[대답]</strong>으로 정하기</div>
-            <div><strong>4.</strong> "물건의 가격은?" 묻고 대답 기다리기</div>
-            <div><strong>5.</strong> <strong>[물건 값]</strong>을 <strong>[대답]</strong>으로 정하기</div>
-            <div><strong>6.</strong> <strong>[거스름돈]</strong>을 (<strong>[처음 돈] - [물건 값]</strong>)으로 정하기</div>
-            <div><strong>7.</strong> "거스름돈은 " + <strong>[거스름돈]</strong> + "원이야." 합쳐서 4초 동안 말하기</div>
-            <div style="font-weight:900; font-size:15px; color:#64748b;">■ 끝</div>
+          <div class="grid-2" style="gap:14px; align-items:stretch;">
+            <div style="background:#ffffff; border:2px solid #e2e8f0; border-radius:16px; padding:12px 14px; display:flex; flex-direction:column; gap:6px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+                <span style="font-weight:900; font-size:14px; color:#2563eb;">👆 순서를 눌러 블록을 조립해 보세요!</span>
+                <button id="algoResetBtn" class="icon-btn" type="button" style="padding:2px 8px; font-size:12px;">↺ 초기화</button>
+              </div>
+              <button type="button" class="algo-step-btn" data-step="1"><strong>1.</strong> "거스름돈을 알려 줄게." 를 2초 동안 말하기</button>
+              <button type="button" class="algo-step-btn" data-step="2"><strong>2.</strong> "갖고 있는 돈은?" 묻고 대답 기다리기</button>
+              <button type="button" class="algo-step-btn" data-step="3"><strong>3.</strong> <strong>[처음 돈]</strong>을 <strong>[대답]</strong>으로 정하기</button>
+              <button type="button" class="algo-step-btn" data-step="4"><strong>4.</strong> "물건의 가격은?" 묻고 대답 기다리기</button>
+              <button type="button" class="algo-step-btn" data-step="5"><strong>5.</strong> <strong>[물건 값]</strong>을 <strong>[대답]</strong>으로 정하기</button>
+              <button type="button" class="algo-step-btn" data-step="6"><strong>6.</strong> <strong>[거스름돈]</strong>을 (<strong>[처음 돈] - [물건 값]</strong>)으로 정하기</button>
+              <button type="button" class="algo-step-btn" data-step="7"><strong>7.</strong> "거스름돈은 " + <strong>[거스름돈]</strong> + "원이야." 4초 말하기</button>
+            </div>
+            <div class="block-stack" id="algoBlockStack" style="width:100%; gap:3px; padding:12px 14px; justify-content:flex-start;">
+              <div class="eblock b-start" style="font-size:13.5px;">▶ 시작하기 버튼을 클릭했을 때</div>
+              <div class="eblock b-looks step-hidden" data-block="1" style="font-size:12.5px;"><span class="b-arg">거스름돈을 알려 줄게.</span> 을(를) <span class="b-arg">2</span> 초 동안 <span class="b-arg" style="background:#a8283b; color:#fff; border-color:#881337;">말하기 ▼</span></div>
+              <div class="eblock b-data step-hidden" data-block="2" style="font-size:12.5px;"><span class="b-arg">갖고 있는 돈은?</span> 을(를) 묻고 대답 기다리기</div>
+              <div class="eblock b-data step-hidden" data-block="3" style="font-size:12.5px;"><span class="b-var">처음 돈 ▼</span> 을(를) <span class="b-var">대답</span> (으)로 정하기</div>
+              <div class="eblock b-data step-hidden" data-block="4" style="font-size:12.5px;"><span class="b-arg">물건의 가격은?</span> 을(를) 묻고 대답 기다리기</div>
+              <div class="eblock b-data step-hidden" data-block="5" style="font-size:12.5px;"><span class="b-var">물건 값 ▼</span> 을(를) <span class="b-var">대답</span> (으)로 정하기</div>
+              <div class="eblock b-data step-hidden" data-block="6" style="font-size:12.5px;">
+                <span class="b-var">거스름돈 ▼</span> 을(를)
+                <span class="eblock b-calc" style="box-shadow:none; padding:2px 6px;"><span class="b-var">처음 돈 ▼ 값</span> - <span class="b-var">물건 값 ▼ 값</span></span>
+                (으)로 정하기
+              </div>
+              <div class="eblock b-looks step-hidden" data-block="7" style="font-size:12px;">
+                <span class="eblock b-calc" style="box-shadow:none; padding:2px 6px;">
+                  <span class="b-arg">거스름돈은 </span> 과(와)
+                  <span class="eblock b-calc" style="box-shadow:none; border:1px solid #fff; padding:1px 5px;"><span class="b-var">거스름돈 ▼ 값</span> 과(와) <span class="b-arg">원이야.</span> 합친 값</span>
+                  합친 값
+                </span>
+                을(를) <span class="b-arg">4</span> 초 동안 <span class="b-arg" style="background:#a8283b; color:#fff; border-color:#881337;">말하기 ▼</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -285,6 +334,35 @@
           }, 350);
         });
       });
+      // 슬라이드 4: 알고리즘 단계 클릭 시 해당 엔트리 블록 애니메이션 등장
+      const algoBtns = Array.from(document.querySelectorAll('.algo-step-btn'));
+      const algoResetBtn = document.getElementById('algoResetBtn');
+      algoBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const stepNum = btn.getAttribute('data-step');
+          const block = document.querySelector(`#algoBlockStack [data-block="${stepNum}"]`);
+          if (!block) return;
+          const isShown = !block.classList.contains('step-hidden');
+          if (isShown) {
+            block.classList.remove('step-shown');
+            block.classList.add('step-hidden');
+            btn.classList.remove('done');
+          } else {
+            block.classList.remove('step-hidden');
+            block.classList.add('step-shown');
+            btn.classList.add('done');
+          }
+        });
+      });
+      if (algoResetBtn) {
+        algoResetBtn.addEventListener('click', () => {
+          algoBtns.forEach((btn) => btn.classList.remove('done'));
+          document.querySelectorAll('#algoBlockStack [data-block]').forEach((block) => {
+            block.classList.remove('step-shown');
+            block.classList.add('step-hidden');
+          });
+        });
+      }
     })();
   </script>
 </body>
