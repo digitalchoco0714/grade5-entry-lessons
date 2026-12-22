@@ -74,7 +74,36 @@
         </div>
       </section>
 
-      <!-- 슬라이드 2: 오늘 채울 빈칸 확인 -->
+      <!-- 슬라이드 2: 칠교 조각 7개 & 칠교번호 변수를 쓰는 이유 -->
+      <section class="slide"
+        data-tip="• 칠교놀이 조각이 1번~7번까지 7개나 있기 때문에, '지금 선택한 조각이 몇 번인지' 기억할 이름표(칠교번호 변수)가 필요함을 설명합니다.">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">원리 이해 · 1분</span>
+            <h2 class="slide-title">🧩 왜 변수를 <code>칠교번호</code>로 넣었을까요?</h2>
+          </div>
+          <span class="page-ref">조각 1 ~ 7</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2" style="align-items:center;">
+            <div style="text-align:center;">
+              <img src="assets/tangram_pieces.png" alt="칠교놀이조각 1번부터 7번 목록" style="max-height:360px; max-width:100%; border-radius:14px; border:2px solid #cbd5e1; background:#fff; box-shadow:var(--shadow-sm);" />
+            </div>
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div class="card blue">
+                <div class="card-title" style="font-size:20px;">1️⃣ 조각이 7개나 있어요!</div>
+                <p style="font-size:17px;">칠교놀이는 <strong>1번부터 7번까지</strong> 7개의 조각이 각각 움직여야 해요.</p>
+              </div>
+              <div class="card purple">
+                <div class="card-title" style="font-size:20px;">2️⃣ 선택한 조각의 번호표 상자</div>
+                <p style="font-size:17px;">내가 방금 클릭한 조각의 번호(<strong>1~7</strong>)를 <strong><code>칠교번호</code> 변수</strong>에 저장해 두면, 키보드를 눌렀을 때 <strong>딱 그 조각만</strong> 반응할 수 있어요!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 슬라이드 3: 오늘 채울 빈칸 확인 -->
       <section class="slide"
         data-tip="• '오브젝트를 클릭했을 때' 블록은 이미 완성되어 있고, 위쪽 키보드 3개 블록의 조건(10=10)과 안쪽만 채우면 됨을 안내하세요.">
         <div class="slide-header">
@@ -193,7 +222,7 @@
       <div class="progress-wrap"><div id="progressFill" class="progress-fill"></div></div>
       <div class="nav-controls">
         <button id="prevBtn" class="nav-btn">◀ 이전</button>
-        <span id="slideCounter" class="slide-counter">1 / 5</span>
+        <span id="slideCounter" class="slide-counter">1 / 6</span>
         <button id="nextBtn" class="nav-btn">다음 ▶</button>
       </div>
     </footer>
