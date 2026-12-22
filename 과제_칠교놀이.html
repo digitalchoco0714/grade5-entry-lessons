@@ -64,23 +64,23 @@
     <main class="stage">
       <!-- 슬라이드 1: 표지 -->
       <section class="slide cover-slide"
-        data-tip="• 10분 내외로 완료하는 미니 과제입니다. '장면 시작'과 '시작 위치 신호'는 이미 완성되어 있으므로, 클릭 드래그와 키보드 조작 빈칸만 채우도록 안내하세요.">
-        <div class="cover-emoji">🧩 🖱️ 🔄</div>
-        <div class="cover-unit">5학년 실과 · 10분 미니 과제</div>
-        <h1 class="cover-title">칠교놀이 조각7<br>빈칸 블록 채우기</h1>
-        <p class="cover-sub">조각을 마우스로 끌어서 옮기고, 키보드로 돌리고 뒤집는 블록을 완성해 봅시다.</p>
+        data-tip="• '장면 시작', '시작 위치', '오브젝트를 클릭했을 때'가 이미 완성되어 있으므로, 학생들은 핵심인 변수 조건(칠교번호=7)과 회전/뒤집기만 채우면 됩니다.">
+        <div class="cover-emoji">🧩 🔄 ⏱️</div>
+        <div class="cover-unit">5학년 실과 · 10분 핵심 과제</div>
+        <h1 class="cover-title">칠교놀이 조각7<br>핵심 블록 채우기</h1>
+        <p class="cover-sub">클릭하면 따라오는 조각7을 키보드로 돌리고 뒤집는 블록만 완성해 봅시다.</p>
         <div class="goal-box">
-          ⏱️ 제한 시간 10분 · 변수(<code>칠교번호</code>)와 조건·반복 블록으로 칠교 조각을 조종해요!
+          ⏱️ 10분 도전 · <code>10 = 10</code> 조건을 <code>칠교번호 값 = 7</code>로 바꾸고 회전·뒤집기 블록을 넣어요!
         </div>
       </section>
 
       <!-- 슬라이드 2: 오늘 채울 빈칸 확인 -->
       <section class="slide"
-        data-tip="• 왼쪽 위 '장면 시작'과 '시작 위치'는 건드리지 않고, 빈칸이 있는 두 부분(미션① 클릭, 미션② 키보드 3개)만 채우면 됩니다.">
+        data-tip="• '오브젝트를 클릭했을 때' 블록은 이미 완성되어 있고, 위쪽 키보드 3개 블록의 조건(10=10)과 안쪽만 채우면 됨을 안내하세요.">
         <div class="slide-header">
           <div>
             <span class="slide-tag">과제 안내 · 1분</span>
-            <h2 class="slide-title">🔍 오늘 우리가 채울 빈칸은 딱 2곳!</h2>
+            <h2 class="slide-title">🔍 이미 완성된 블록 vs 우리가 채울 곳</h2>
           </div>
           <span class="page-ref">칠교놀이 조각7</span>
         </div>
@@ -88,46 +88,41 @@
           <div class="grid-2" style="align-items:center;">
             <img class="tangram-shot" src="assets/tangram_blank.png" alt="칠교놀이 조각7 빈칸 화면" />
             <div style="display:flex; flex-direction:column; gap:14px;">
-              <div class="card blue">
-                <div class="card-title" style="font-size:20px;">미션 ① 마우스로 조각 끌기</div>
-                <p style="font-size:17px;"><strong>[오브젝트를 클릭했을 때]</strong> 아래에<br>앞으로 가져오기 + 7번 정하기 + 따라오기</p>
+              <div class="card green">
+                <div class="card-title" style="font-size:20px;">✅ 이미 완성되어 있어요!</div>
+                <p style="font-size:17px;"><strong>시작 위치</strong> 이동 &amp; <strong>클릭했을 때</strong><br><code>칠교번호 = 7</code> 정하고 마우스 따라오기</p>
               </div>
               <div class="card amber">
-                <div class="card-title" style="font-size:20px;">미션 ② 키보드로 회전·뒤집기</div>
-                <p style="font-size:17px;"><strong>[오른쪽 / 왼쪽 / 스페이스]</strong>의<br><code>만일 [참] (이)라면</code> 조건과 실행 블록 채우기</p>
+                <div class="card-title" style="font-size:20px;">✏️ 우리가 채울 3곳!</div>
+                <p style="font-size:17px;"><strong>오른쪽 / 왼쪽 / 스페이스 키</strong>의<br><code>10 = 10</code> 조건과 안쪽 실행 블록 채우기</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 슬라이드 3: 미션 1 (오브젝트를 클릭했을 때) -->
+      <!-- 슬라이드 3: 왜 칠교번호 = 7 조건이 필요할까? -->
       <section class="slide"
-        data-tip="• 5학년 학생들에게 생소한 '맨 앞으로 보내기(생김새)'와 '마우스를 클릭했는가? 인 동안 반복하기(드래그)'는 카테고리 힌트를 함께 보며 채우게 하세요.">
+        data-tip="• 조건(만일 칠교번호 값 = 7)이 왜 필요한지 먼저 이해해야 아이들이 기계적으로 따라 하지 않고 원리를 말로 설명할 수 있습니다.">
         <div class="slide-header">
           <div>
-            <span class="slide-tag">미션 ① · 4분</span>
-            <h2 class="slide-title">🖱️ 클릭하면 조각7이 마우스를 따라와요</h2>
+            <span class="slide-tag">핵심 이해 · 2분</span>
+            <h2 class="slide-title">🤔 왜 <code>칠교번호 = 7</code> 조건이 필요할까요?</h2>
           </div>
-          <span class="page-ref">빈칸 클릭해 확인</span>
+          <span class="page-ref">클릭 블록 읽기</span>
         </div>
-        <div class="slide-body" style="gap:10px;">
-          <div class="block-stack" style="width:100%; gap:6px;">
-            <div class="eblock b-start">🖱️ 오브젝트를 클릭했을 때</div>
-            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-              <span class="blank-box" data-answer="맨 앞으로 ▼ 보내기" style="min-width:210px;">① 다른 조각에 가려지지 않게</span>
-              <span class="hint-pill">힌트: 생김새</span>
-            </div>
-            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-              <span class="blank-box" data-answer="칠교번호 ▼ 을(를) 7 (으)로 정하기" style="min-width:290px;">② 내가 7번 조각임을 기억하기</span>
-              <span class="hint-pill">힌트: 자료 (변수)</span>
-            </div>
-            <div class="eblock b-flow" style="margin-top:4px;">
-              <span class="blank-box" data-answer="마우스를 클릭했는가?" style="min-width:190px; font-size:15px;">③ 조건 (판단)</span> 인 동안 ▼ 반복하기
-            </div>
-            <div class="b-nested">
-              <span class="blank-box" data-answer="마우스 포인터 ▼ 위치로 이동하기" style="min-width:270px;">④ 마우스 따라 움직이기 (움직임)</span>
-            </div>
+        <div class="slide-body" style="gap:14px;">
+          <div class="card blue" style="padding:18px 24px;">
+            <div class="card-title" style="font-size:20px;">🖱️ 미리 만들어진 ‘오브젝트를 클릭했을 때’ 읽어 보기</div>
+            <p style="font-size:18px; line-height:1.6;">
+              1️⃣ <strong>맨 앞으로 보내기</strong> → 다른 조각 밑에 숨지 않아요.<br>
+              2️⃣ <strong>칠교번호를 7로 정하기</strong> → “지금 선택한 조각은 7번이야!”라고 번호표를 붙여요.<br>
+              3️⃣ <strong>마우스 클릭 동안 따라오기</strong> → 드래그해서 원하는 자리에 놓을 수 있어요.
+            </p>
+          </div>
+          <div class="card purple" style="flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:16px 24px;">
+            <span style="font-size:18px; font-weight:800; color:#5b21b6;">❓ 만약 조건 없이 화살표 키에 회전만 넣으면 어떻게 될까요?</span>
+            <span class="blank-box" data-answer="7개 조각이 한꺼번에 다 돌아가요!" style="min-width:280px; font-size:17px;">결과 확인</span>
           </div>
         </div>
       </section>
@@ -144,7 +139,7 @@
         </div>
         <div class="slide-body" style="gap:10px;">
           <div class="card purple" style="padding:12px 18px; flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-            <span style="font-size:18px; font-weight:800; color:#5b21b6;">❓ 세 블록의 <code>참</code> 자리에 공통으로 들어갈 조건은?</span>
+            <span style="font-size:18px; font-weight:800; color:#5b21b6;">❓ 세 블록의 <code>10 = 10</code> 자리에 공통으로 들어갈 조건은?</span>
             <span class="blank-box" data-answer="[칠교번호 ▼ 값] = 7" style="min-width:220px; font-size:17px;">공통 조건 확인</span>
           </div>
           <div class="check-row">
