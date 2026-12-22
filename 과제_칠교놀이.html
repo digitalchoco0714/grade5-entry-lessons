@@ -38,6 +38,31 @@
       gap: 12px;
       flex-wrap: wrap;
     }
+    .todo-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1.5px solid #fcd34d;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .todo-check input {
+      width: 18px;
+      height: 18px;
+      accent-color: #10b981;
+      cursor: pointer;
+    }
+    .todo-check:has(input:checked) {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+      text-decoration: line-through;
+    }
   </style>
 </head>
 <body>
@@ -121,9 +146,12 @@
                 <div class="card-title" style="font-size:20px;">✅ 이미 완성되어 있어요!</div>
                 <p style="font-size:17px;"><strong>시작 위치</strong> 이동 &amp; <strong>클릭했을 때</strong><br><code>칠교번호 = 7</code> 정하고 마우스 따라오기</p>
               </div>
-              <div class="card amber">
+              <div class="card amber" style="gap:8px;">
                 <div class="card-title" style="font-size:20px;">✏️ 우리가 채울 3곳!</div>
-                <p style="font-size:17px;"><strong>오른쪽 / 왼쪽 / 스페이스 키</strong>의<br><code>10 = 10</code> 조건과 안쪽 실행 블록 채우기</p>
+                <p style="font-size:15.5px; color:#92400e;">각 블록의 <code>10 = 10</code> 조건과 안쪽 실행 블록을 채우고 체크해 보세요.</p>
+                <label class="todo-check"><input type="checkbox" /> ➡️ 오른쪽 화살표 키를 눌렀을 때</label>
+                <label class="todo-check"><input type="checkbox" /> ⬅️ 왼쪽 화살표 키를 눌렀을 때</label>
+                <label class="todo-check"><input type="checkbox" /> ␣ 스페이스 키를 눌렀을 때</label>
               </div>
             </div>
           </div>
